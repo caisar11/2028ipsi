@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2028학년도 대입 학부모 매뉴얼 — 자연·의약계열</title>
+<meta name="description" content="시대인재 2028학년도 수시·정시 자료를 입시 초보 학부모가 읽을 수 있게 풀어쓴 해설서. 자연계열·의약계열 중심.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+/* ─────────────────────────────────────────────
+   토큰
+   잉크 남색 + 주묵 빨강 + 청람 파랑 위에 흰 종이.
+   한국 공문서/입시자료의 색 어휘를 그대로 씀.
+   ───────────────────────────────────────────── */
+:root{
+  --ink:#101828;
+  --ink-2:#3d4a5c;
+  --ink-3:#6b7787;
+  --paper:#ffffff;
+  --panel:#f4f6f8;
+  --panel-2:#eaeef3;
+  --rule:#d7dde4;
+  --rule-2:#b9c3cf;
+  --jumeok:#c8102e;      /* 주묵 — 변경·경고·중요 */
+  --jumeok-bg:#fdf0f2;
+  --cheong:#17457b;      /* 청람 — 구조·레이블 */
+  --cheong-bg:#eef3f9;
+  --hyeong:#ffe45c;      /* 형광 — 밑줄 */
+  --ok:#0f6b45;
+  --ok-bg:#eaf5ef;
+
+  --shell:56rem;
+  --r:2px;
+
+  --serif:'Gowun Batang', 'Nanum Myeongjo', serif;
+  --sans:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+         'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--panel-2);
+  /* 모눈종이 — 아주 옅게 */
+  background-image:
+    linear-gradient(to right, rgba(23,69,123,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23,69,123,.045) 1px, transparent 1px);
+  background-size:22px 22px;
+  font-size:16px;
+  line-height:1.72;
+  letter-spacing:-.011em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+
+/* ── 상단 바 ───────────────────────────── */
+.bar{
+  position:fixed; inset:0 0 auto 0; z-index:60;
+  height:52px;
+  display:flex; align-items:center; gap:8px;
+  padding:0 12px;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--rule);
+}
+.bar__brand{
+  font-family:var(--serif); font-weight:700; font-size:15px;
+  letter-spacing:-.02em; white-space:nowrap; margin-right:2px;
+}
+.bar__brand b{color:var(--jumeok)}
+.bar__spacer{flex:1}
+.btn{
+  appearance:none; border:1px solid var(--rule-2); background:#fff; color:var(--ink);
+  font-family:inherit; font-size:13px; font-weight:600; letter-spacing:-.02em;
+  height:34px; padding:0 11px; border-radius:var(--r); cursor:pointer;
+  display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+  transition:background .13s, border-color .13s, color .13s;
+}
+.btn{text-decoration:none}
+.btn:hover{background:var(--panel)}
+.btn:focus-visible{outline:2px solid var(--cheong); outline-offset:2px}
+.btn[aria-pressed="true"], .btn.is-on{background:var(--ink); border-color:var(--ink); color:#fff}
+.btn--red[aria-pressed="true"], .btn--red.is-on{background:var(--jumeok); border-color:var(--jumeok)}
+.btn--icon{padding:0; width:34px; justify-content:center}
+.btn__dot{width:7px;height:7px;border-radius:50%;background:var(--jumeok);flex:none}
+
+.progress{
+  position:fixed; top:52px; left:0; right:0; height:2px; z-index:59;
+  background:var(--rule);
+}
+.progress__fill{height:100%; width:0; background:var(--jumeok); transition:width .28s ease}
+
+/* ── 무대 ─────────────────────────────── */
+.stage{
+  padding:88px 16px 132px;
+  min-height:100vh;
+  display:flex; justify-content:center; align-items:flex-start;
+}
+.deck{width:100%; max-width:var(--shell); position:relative}
+
+.slide{
+  display:none;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:var(--r);
+  box-shadow:0 1px 0 rgba(16,24,40,.04), 0 14px 34px -22px rgba(16,24,40,.4);
+  padding:34px 40px 42px;
+  position:relative;
+}
+.slide.is-live{display:block; animation:enter .3s cubic-bezier(.2,.7,.3,1) both}
+@keyframes enter{from{opacity:0; transform:translateX(14px)} to{opacity:1; transform:none}}
+.slide.back.is-live{animation-name:enterBack}
+@keyframes enterBack{from{opacity:0; transform:translateX(-14px)} to{opacity:1; transform:none}}
+
+/* ── 카드 머리 ─────────────────────────── */
+.head{
+  display:flex; align-items:flex-start; gap:16px;
+  padding-bottom:14px; margin-bottom:22px;
+  border-bottom:2px solid var(--ink);
+}
+.eyebrow{
+  flex:1; min-width:0;
+  font-size:11.5px; font-weight:700; letter-spacing:.13em;
+  color:var(--cheong); text-transform:uppercase;
+}
+.eyebrow span{color:var(--ink-3); font-weight:600}
+
+/* 시그니처 — 원자료 대조 스탬프 */
+.stamp{
+  flex:none;
+  font-size:10.5px; font-weight:700; line-height:1.3; letter-spacing:.02em;
+  color:var(--jumeok);
+  border:1.5px solid var(--jumeok); border-radius:2px;
+  padding:4px 8px; text-align:center;
+  transform:rotate(-2.2deg);
+  box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(200,16,46,.35);
+  background:#fff;
+}
+.stamp em{display:block; font-style:normal; font-size:9px; letter-spacing:.16em; color:rgba(200,16,46,.65)}
+
+h1.t{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(26px,4.2vw,38px); line-height:1.28; letter-spacing:-.03em;
+  margin:0 0 6px;
+}
+h2.t{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(22px,3.2vw,29px); line-height:1.32; letter-spacing:-.03em;
+  margin:0 0 14px;
+}
+h3{
+  font-size:15px; font-weight:700; letter-spacing:-.02em;
+  margin:26px 0 10px; color:var(--cheong);
+  padding-left:11px; border-left:3px solid var(--cheong);
+}
+h3:first-child{margin-top:0}
+p{margin:0 0 13px}
+.lead{font-size:17.5px; line-height:1.68; color:var(--ink-2); margin-bottom:20px}
+strong{font-weight:700}
+.hl{background-image:linear-gradient(rgba(255,228,92,0) 58%, var(--hyeong) 58%);
+     background-repeat:no-repeat; font-weight:700; padding:0 1px}
+.red{color:var(--jumeok); font-weight:700}
+.blu{color:var(--cheong); font-weight:700}
+small{font-size:13px; color:var(--ink-3); line-height:1.6}
+
+ul,ol{margin:0 0 14px; padding-left:20px}
+li{margin-bottom:7px}
+li::marker{color:var(--cheong)}
+ul.tick{list-style:none; padding-left:0}
+ul.tick li{padding-left:24px; position:relative}
+ul.tick li::before{
+  content:"→"; position:absolute; left:0; top:0;
+  color:var(--jumeok); font-weight:700;
+}
+
+/* ── 표 ───────────────────────────────── */
+.tw{overflow-x:auto; margin:0 0 8px; -webkit-overflow-scrolling:touch}
+table{border-collapse:collapse; width:100%; font-size:13.5px; line-height:1.5;
+      font-variant-numeric:tabular-nums; min-width:420px}
+th,td{border:1px solid var(--rule); padding:7px 9px; text-align:left; vertical-align:top}
+thead th{background:var(--ink); color:#fff; font-weight:700; font-size:12.5px;
+         letter-spacing:-.01em; border-color:var(--ink)}
+tbody th{background:var(--panel); font-weight:700; white-space:nowrap}
+td.n,th.n{text-align:right; font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+tbody tr:nth-child(even) td{background:#fbfcfd}
+table .up{color:var(--jumeok); font-weight:700}
+table .dn{color:var(--cheong); font-weight:700}
+.cap{font-size:12.5px; color:var(--ink-3); margin:0 0 18px; line-height:1.55}
+.cap b{color:var(--ink-2)}
+
+/* ── 콜아웃 ───────────────────────────── */
+.box{
+  border:1px solid var(--rule); border-left:4px solid var(--cheong);
+  background:var(--cheong-bg); padding:15px 18px; margin:18px 0; border-radius:var(--r);
+}
+.box--red{border-left-color:var(--jumeok); background:var(--jumeok-bg)}
+.box--ok{border-left-color:var(--ok); background:var(--ok-bg)}
+.box--plain{border-left-color:var(--rule-2); background:var(--panel)}
+.box p:last-child{margin-bottom:0}
+.box__k{
+  display:block; font-size:11.5px; font-weight:700; letter-spacing:.12em;
+  color:var(--cheong); margin-bottom:6px; text-transform:uppercase;
+}
+.box--red .box__k{color:var(--jumeok)}
+.box--ok .box__k{color:var(--ok)}
+.box--plain .box__k{color:var(--ink-3)}
+
+/* 숫자 강조 */
+.figs{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px;
+      background:var(--rule); border:1px solid var(--rule); margin:18px 0}
+.fig{background:#fff; padding:15px 16px}
+.fig__n{font-family:var(--serif); font-weight:700; font-size:30px; line-height:1.1;
+        letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.fig__n.red{color:var(--jumeok)}
+.fig__n.blu{color:var(--cheong)}
+.fig__l{font-size:12.5px; color:var(--ink-3); margin-top:5px; line-height:1.45}
+
+/* 표지 */
+.cover{text-align:center; padding:34px 12px 20px}
+.cover__k{font-size:12px; font-weight:700; letter-spacing:.3em; color:var(--jumeok); margin-bottom:20px}
+.cover__t{font-family:var(--serif); font-weight:700; font-size:clamp(30px,6.2vw,50px);
+          line-height:1.24; letter-spacing:-.035em; margin:0 0 16px}
+.cover__s{font-size:16px; color:var(--ink-2); margin:0 auto 30px; max-width:34rem}
+.cover__rule{height:1px; background:var(--rule); margin:30px 0 22px}
+.cover__meta{font-size:13px; color:var(--ink-3); line-height:1.8}
+.cover__meta b{color:var(--ink)}
+
+/* Q&A */
+.qa{border-top:1px solid var(--rule); padding:16px 0}
+.qa:last-of-type{border-bottom:1px solid var(--rule)}
+.qa__q{font-weight:700; font-size:16px; margin:0 0 8px; letter-spacing:-.02em}
+.qa__q::before{content:"Q"; color:var(--jumeok); font-family:var(--serif); margin-right:8px}
+.qa__a{margin:0; color:var(--ink-2)}
+.qa__a::before{content:"A"; color:var(--cheong); font-family:var(--serif); font-weight:700; margin-right:8px}
+
+/* 체크리스트 */
+.chk{list-style:none; padding:0; margin:0 0 20px}
+.chk li{display:flex; gap:11px; padding:9px 0; border-bottom:1px dashed var(--rule); margin:0}
+.chk li::before{
+  content:""; flex:none; width:15px; height:15px; margin-top:5px;
+  border:1.5px solid var(--rule-2); border-radius:1px; background:#fff;
+}
+
+/* 바닥 내비 */
+.nav{
+  position:fixed; left:0; right:0; bottom:0; z-index:60;
+  background:rgba(255,255,255,.95); backdrop-filter:saturate(180%) blur(12px);
+  border-top:1px solid var(--rule);
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  display:flex; align-items:center; gap:9px;
+}
+.nav__alt{flex:none; font-size:12.5px}
+.nav__pos{
+  font-size:12.5px; font-weight:700; color:var(--ink-3);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+  flex:1; text-align:center; min-width:0; overflow:hidden; text-overflow:ellipsis;
+}
+.nav__pos b{color:var(--ink)}
+.nav__pos i{font-style:normal; color:var(--ink-2); font-weight:600}
+
+/* 목차 */
+.toc{
+  position:fixed; inset:0; z-index:80; display:none;
+  background:rgba(16,24,40,.42);
+}
+.toc.is-open{display:block}
+.toc__panel{
+  position:absolute; inset:0 auto 0 0; width:min(400px,90vw);
+  background:#fff; border-right:1px solid var(--rule);
+  display:flex; flex-direction:column;
+  animation:slideIn .22s ease both;
+}
+@keyframes slideIn{from{transform:translateX(-18px); opacity:.4} to{transform:none; opacity:1}}
+.toc__top{padding:14px 16px; border-bottom:1px solid var(--rule); display:flex; gap:8px; align-items:center}
+.toc__search{
+  flex:1; height:34px; border:1px solid var(--rule-2); border-radius:var(--r);
+  padding:0 10px; font-family:inherit; font-size:14px; color:var(--ink); min-width:0;
+}
+.toc__search:focus{outline:2px solid var(--cheong); outline-offset:-1px}
+.toc__list{overflow-y:auto; padding:8px 0 24px; flex:1}
+.toc__grp{
+  font-size:11px; font-weight:700; letter-spacing:.14em; color:var(--jumeok);
+  padding:16px 18px 6px;
+}
+.toc__i{
+  display:flex; gap:10px; width:100%; text-align:left;
+  background:none; border:0; border-left:3px solid transparent;
+  font-family:inherit; font-size:14px; color:var(--ink-2); line-height:1.45;
+  padding:8px 18px; cursor:pointer;
+}
+.toc__i:hover{background:var(--panel)}
+.toc__i.is-cur{border-left-color:var(--jumeok); color:var(--ink); font-weight:700; background:var(--jumeok-bg)}
+.toc__i b{flex:none; color:var(--ink-3); font-weight:700; font-variant-numeric:tabular-nums; width:22px}
+.toc__i.is-cur b{color:var(--jumeok)}
+
+/* 듣기 패널 */
+.tts{
+  position:fixed; right:12px; bottom:64px; z-index:70;
+  width:min(300px,calc(100vw - 24px));
+  background:#fff; border:1px solid var(--rule-2); border-radius:var(--r);
+  box-shadow:0 14px 38px -18px rgba(16,24,40,.5);
+  padding:14px 15px; display:none;
+}
+.tts.is-open{display:block}
+.tts__t{font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--jumeok); margin-bottom:10px}
+.tts__row{display:flex; align-items:center; gap:8px; margin-bottom:9px}
+.tts__row label{font-size:12.5px; color:var(--ink-3); width:52px; flex:none}
+.tts select,.tts input[type=range]{flex:1; min-width:0}
+.tts select{height:30px; border:1px solid var(--rule-2); border-radius:var(--r);
+            font-family:inherit; font-size:13px; padding:0 6px; background:#fff; color:var(--ink)}
+.tts__note{font-size:11.5px; color:var(--ink-3); line-height:1.5; margin:10px 0 0}
+.tts__now{font-size:12px; color:var(--cheong); font-weight:700; margin-bottom:10px; min-height:1.4em}
+
+.speaking{background-image:linear-gradient(rgba(255,228,92,0) 62%, rgba(255,228,92,.85) 62%);
+          background-repeat:no-repeat}
+
+/* 반응형 */
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .stage{padding:80px 10px 124px}
+  .slide{padding:24px 20px 32px}
+  .head{gap:10px}
+  .stamp{font-size:9.5px; padding:3px 6px}
+  .lead{font-size:16.5px}
+  .bar__brand{font-size:13px}
+  .bar__lbl{display:none}
+  .btn{padding:0 9px}
+}
+
+/* ── 인쇄 ─────────────────────────────── */
+@media print{
+  @page{size:A4; margin:14mm 12mm}
+  body{background:#fff !important; background-image:none !important; font-size:10.5pt; line-height:1.55}
+  .bar,.nav,.toc,.tts,.progress,.noprint{display:none !important}
+  .stage{padding:0; display:block}
+  .deck{max-width:none}
+  .slide{
+    display:block !important; animation:none !important;
+    border:0; border-bottom:.5pt solid #ccc; box-shadow:none;
+    padding:0 0 7mm; margin:0 0 7mm;
+    break-after:auto; page-break-after:auto;
+  }
+  .slide.grp-start{break-before:page; page-break-before:always}
+  .slide:first-child, .slide:first-child + .slide.grp-start{
+    break-before:auto; page-break-before:auto}
+  .slide:last-child{border-bottom:0}
+  .head{border-bottom:1.5pt solid #000; margin-bottom:5mm}
+  h1.t{font-size:20pt} h2.t{font-size:15pt}
+  h3{margin-top:5mm}
+  .lead{font-size:11pt}
+  table{font-size:8.5pt; min-width:0}
+  th,td{padding:3pt 4pt}
+  thead th{background:#101828 !important; color:#fff !important;
+           -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .box,.figs,.fig,.stamp,tbody th,tbody tr:nth-child(even) td,.hl{
+    -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .box,.figs,table,.qa,.tw{break-inside:avoid; page-break-inside:avoid}
+  .tw{overflow:visible}
+  .fig__n{font-size:18pt}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="bar noprint">
+  <button class="btn btn--icon" id="tocBtn" aria-label="목차 열기" title="목차 (T)">☰</button>
+  <a class="btn btn--icon" href="index.html" aria-label="계열 선택으로" title="계열 선택으로">⌂</a>
+  <div class="bar__brand">2028 <b>학부모 매뉴얼</b> · 의약계열</div>
+  <div class="bar__spacer"></div>
+  <button class="btn btn--red" id="ttsBtn" aria-pressed="false" title="이 장 듣기 (S)">
+    <span class="btn__dot" id="ttsDot" hidden></span><span>듣기</span>
+  </button>
+  <button class="btn" id="printBtn" title="인쇄 / PDF 저장 (P)">인쇄</button>
+</header>
+<div class="progress noprint"><div class="progress__fill" id="pfill"></div></div>
+
+<main class="stage">
+  <div class="deck" id="deck">
+
+<!-- ══════════ 서장 ══════════ -->
+
+<section class="slide" data-grp="서장" data-title="표지">
+  <div class="cover">
+    <div class="cover__k">외대부고 2학년 · 자연계열 · 의약계열 지망</div>
+    <h1 class="cover__t">2028학년도 대입<br>학부모 매뉴얼</h1>
+    <p class="cover__s">시대인재 설명회 자료 두 권(244쪽)을 입시를 처음 접하는 학부모가
+      읽을 수 있게 풀어 쓴 해설서입니다. 자연계열과 의약계열을 중심으로 정리했습니다.</p>
+    <div class="cover__rule"></div>
+    <p class="cover__meta">
+      원자료 ① <b>2028학년도 주요대학 수시·정시모집 주요사항 분석(자연계열)</b> · 95쪽<br>
+      원자료 ② <b>2028학년도 대비 예비고2 수시·정시 지원전략(입시기본＋고급편)</b> · 149쪽
+    </p>
+    <div class="cover__rule"></div>
+    <p class="cover__meta" style="font-size:12.5px">
+      좌우 화살표 키 또는 아래 버튼으로 넘겨 보세요.<br>
+      <b>듣기</b>를 누르면 음성으로 읽어 줍니다. <b>인쇄</b>를 누르면 전체가 한 번에 출력됩니다.
+    </p>
+  </div>
+</section>
+
+<section class="slide" data-grp="서장" data-title="이 두 자료의 정체">
+  <div class="head">
+    <div class="eyebrow">서장 <span>— 읽기 전에</span></div>
+    <div class="stamp">자료 ①②<em>목차</em></div>
+  </div>
+  <h2 class="t">받아 오신 두 권이 각각 무엇인지</h2>
+  <p class="lead">두 자료는 성격이 다릅니다. 하나는 <b>교재</b>이고 하나는 <b>변화 분석표</b>입니다.
+    이걸 구분해야 어디를 펴봐야 할지 알 수 있습니다.</p>
+
+  <h3>자료 ① — 주요사항 분석 (95쪽)</h3>
+  <p>"2028학년도에 대학들이 <span class="hl">무엇을 어떻게 바꿨나</span>"만 모은 변화 대조표입니다.
+    설명이 거의 없고 표가 대부분입니다. 앞쪽 1~30쪽이 해석이 필요한 핵심이고,
+    31쪽부터는 대학별 모집요강 원본과 경쟁률·입시결과 데이터입니다.</p>
+
+  <h3>자료 ② — 지원전략 교재 (149쪽)</h3>
+  <p>설명회에서 실제로 진행한 <b>본 교재</b>입니다. 2쪽에 목차가 있습니다.</p>
+  <ul>
+    <li><b>입시기본편</b> — 고3 1년 일정, 대입전형의 큰 그림, 자연계열 학과 정보,
+      학생부의 역할, 수능의 역할</li>
+    <li><b>입시고급편</b> — 서울 소재 상위 11개 대학 수시전형 심층분석,
+      <span class="red">의약계열(의·치·한·약·수) 전용 분석</span></li>
+  </ul>
+  <p>중간중간 끼어 있는 <b>「입시 문제」</b>(자료② 18쪽, 66쪽)는 설명회에서 학부모 참여용으로 낸
+    객관식 퀴즈입니다. 시험이 아니라 내용 확인용이니 부담 갖지 않으셔도 됩니다.</p>
+
+  <div class="box box--plain">
+    <span class="box__k">이 매뉴얼 읽는 법</span>
+    <p>각 장 오른쪽 위의 빨간 도장은 <b>그 내용이 원자료 몇 쪽에서 나왔는지</b>를 가리킵니다.
+      더 자세히 보고 싶으면 그 쪽을 펴 보시면 됩니다.
+      급하시면 다음 장 <b>「먼저 알아야 할 일곱 가지」</b>만 읽으셔도 큰 그림은 잡힙니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="서장" data-title="먼저 알아야 할 7가지">
+  <div class="head">
+    <div class="eyebrow">서장 <span>— 5분 요약</span></div>
+    <div class="stamp">종합<em>요약</em></div>
+  </div>
+  <h2 class="t">먼저 알아야 할 일곱 가지</h2>
+  <p class="lead">나머지를 다 못 읽으셔도 이것만은 알고 계셔야 합니다.</p>
+
+  <ul class="tick">
+    <li><b>2028학년도는 수능이 완전히 바뀌는 첫 해입니다.</b>
+      선택과목이 사라지고, 탐구는 <span class="red">통합사회·통합과학</span> 하나로 통일됩니다.
+      문과·이과 구분이 수능에서는 없어집니다.</li>
+    <li><b>수능이 쉬워지면 변별력은 다른 데로 옮겨 갑니다.</b>
+      대학이 학생부(세특)와 논술, 면접을 더 세게 보게 됩니다.</li>
+    <li><b>내신은 5등급제입니다.</b> 아이 학년부터 적용됩니다.
+      등급 칸이 넓어져 <span class="hl">숫자 내신만으로는 변별이 안 되고</span>,
+      그래서 대학은 정성평가(내용을 읽는 평가)로 넘어갑니다.</li>
+    <li><b>서울대 정시가 크게 바뀝니다.</b> 학생부 반영이 20 → <span class="red">40</span>으로
+      두 배가 됩니다. "정시 갈 거니까 내신은 버려도 된다"는 이제 상위권에서는 틀린 말입니다.</li>
+    <li><b>상위권 대학에서 가장 큰 문은 학생부종합입니다.</b>
+      상위 7개 대학 자연계열 기준으로 학생부종합이 40.2%, 정시가 40.4%로
+      거의 같습니다. 논술은 8.3%입니다.</li>
+    <li><b>외대부고 학생에게 교과전형은 사실상 닫혀 있습니다.</b>
+      대신 <span class="blu">학생부종합(특히 고려대 계열적합형 같은 유형)·논술·정시</span>
+      세 갈래가 현실적인 길입니다.</li>
+    <li><b>의약계열은 정원이 늘었지만 문이 넓어진 건 아닙니다.</b>
+      2028학년도 의예과 정원은 3,627명이고 이 중 수시가 2,633명입니다.
+      그런데 그 수시의 상당수가 <span class="red">지역인재</span>라
+      수도권 학생에게는 해당되지 않습니다.</li>
+  </ul>
+
+  <div class="box box--red">
+    <span class="box__k">지금 당장 급한 일</span>
+    <p>아이가 2학년이면 <b>3학년 과목 선택</b>이 코앞입니다.
+      대학이 발표한 <b>모집단위별 권장 이수과목</b>을 확인하지 않고 시간표를 짜면
+      나중에 되돌릴 수 없습니다. 자세한 내용은 7장에 있습니다.</p>
+  </div>
+</section>
+
+<!-- ══════════ 1장 ══════════ -->
+
+<section class="slide" data-grp="1장 · 판이 바뀌었다" data-title="2028 수능은 다른 시험">
+  <div class="head">
+    <div class="eyebrow">1장 · 판이 바뀌었다 <span>— 수능 개편</span></div>
+    <div class="stamp">자료 ①<em>77쪽</em></div>
+  </div>
+  <h2 class="t">2028 수능은 지금까지와 다른 시험입니다</h2>
+  <p class="lead">이것을 모르면 자료의 다른 표들이 전부 이상해 보입니다.
+    자료 ① 77쪽 표를 보면 수능 과목 칸이 <b>국어·수학·영어·통사·통과·한국사</b>로 되어 있습니다.
+    '통사'와 '통과'는 <b>통합사회·통합과학</b>입니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>영역</th><th>지금까지 (~2027학년도)</th><th>2028학년도부터</th></tr></thead>
+    <tbody>
+      <tr><th>국어</th><td>공통 + 선택(화작 / 언매)</td><td class="up">선택 없음. 전원 동일</td></tr>
+      <tr><th>수학</th><td>공통 + 선택(확통 / 미적 / 기하)</td>
+        <td class="up">선택 없음. 대수·미적분Ⅰ·확률과통계</td></tr>
+      <tr><th>탐구</th><td>사탐·과탐 17과목 중 2과목 선택</td>
+        <td class="up">통합사회 + 통합과학 (전원 동일)</td></tr>
+      <tr><th>영어·한국사</th><td>절대평가</td><td>절대평가 유지</td></tr>
+      <tr><th>심화수학</th><td>—</td><td>도입하지 않음</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 77쪽 「2028학년도 정시모집 주요대학 수능영역별 반영비율(자연계열)」의
+    표 머리에서 확인할 수 있습니다.</p>
+
+  <div class="box box--red">
+    <span class="box__k">여기서 나오는 결과</span>
+    <p><b>1. 이과 전용 무기가 사라집니다.</b> 미적분Ⅱ·기하가 수능에서 빠지고,
+      물리Ⅱ·화학Ⅱ 같은 과탐도 없어집니다. 이과 학생이 수학·과학으로 점수 차를 벌리기 어려워집니다.</p>
+    <p><b>2. 모두가 같은 시험을 봅니다.</b> 문과 학생과 이과 학생이 같은 탐구를 치릅니다.
+      상위권에서 <span class="hl">수능만으로 줄 세우기가 어려워집니다.</span></p>
+    <p style="margin-bottom:0"><b>3. 그래서 대학이 다른 잣대를 꺼냅니다.</b>
+      학생부 정성평가, 논술, 면접, 그리고 정시에서의 교과평가입니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="1장 · 판이 바뀌었다" data-title="변별력은 어디로 가나">
+  <div class="head">
+    <div class="eyebrow">1장 · 판이 바뀌었다 <span>— 변별력의 이동</span></div>
+    <div class="stamp">자료 ①<em>6·7·65쪽</em></div>
+  </div>
+  <h2 class="t">수능이 못 하는 일을 누가 대신하나</h2>
+  <p class="lead">시험이 쉬워지면 대학은 반드시 다른 곳에서 학생을 가릅니다.
+    2028학년도에 그 자리를 채우는 것이 <b>정시에서의 학생부</b>입니다.
+    이건 서울대만의 이야기가 아닙니다.</p>
+
+  <h3>정시에 학생부를 넣는 대학이 계속 늘고 있습니다</h3>
+  <div class="tw"><table>
+    <thead><tr><th>대학</th><th class="c">도입</th><th>방식</th><th class="c">비중</th></tr></thead>
+    <tbody>
+      <tr><th>서울대</th><td class="c">2023학년도</td><td>정성평가 (평가자 2인 평균)</td>
+        <td class="c up">40%</td></tr>
+      <tr><th>고려대</th><td class="c">2024학년도</td><td>정량평가 (교과우수전형)</td><td class="c">20%</td></tr>
+      <tr><th>연세대</th><td class="c">2026학년도</td><td>정성평가</td><td class="c">10%</td></tr>
+      <tr><th>성균관대</th><td class="c">2026학년도</td><td>사범대학 서류평가</td><td class="c">100%</td></tr>
+      <tr><th>한양대</th><td class="c">2026학년도</td><td>정성평가</td><td class="c">10%</td></tr>
+      <tr><th>이화여대</th><td class="c">2026학년도</td><td>정성평가 (교과·비교과)</td><td class="c">15%</td></tr>
+      <tr><th>중앙대</th><td class="c">2027학년도</td><td>정량 11% 또는 정성 33%</td><td class="c">11 / 33%</td></tr>
+      <tr><th>경희대</th><td class="c up">2028학년도</td><td>정성평가</td><td class="c">10%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 6~7쪽, 자료 ② 82~83쪽. <b>서강대</b>는 지역균형에서 정량 20%를 반영합니다.</p>
+
+  <div class="box">
+    <span class="box__k">학부모가 알아야 할 한 문장</span>
+    <p style="margin-bottom:0">정시는 더 이상 "수능 점수만 보는 전형"이 아닙니다.
+      상위권 대학에서 정시는 <b>수능 + 학교생활기록부</b>를 함께 보는 전형으로 바뀌었고,
+      2028학년도에 그 비중이 가장 커집니다.</p>
+  </div>
+
+  <h3>참고 — 영어는 이미 변별력이 없습니다</h3>
+  <p>절대평가인 영어의 1등급 비율은 해마다 요동칩니다. 자료 ① 65쪽 표를 보면
+    2025학년도 수능 6.22%, <span class="red">2026학년도 수능 3.11%</span>였습니다.
+    쉬웠던 해(2021학년도 12.6%)와 비교하면 세 배 이상 차이가 납니다.
+    영어는 "1등급을 확보해 두는 과목"이지 "점수를 버는 과목"이 아닙니다.</p>
+</section>
+
+<section class="slide" data-grp="1장 · 판이 바뀌었다" data-title="내신 5등급제">
+  <div class="head">
+    <div class="eyebrow">1장 · 판이 바뀌었다 <span>— 내신 5등급제</span></div>
+    <div class="stamp">배경<em>제도</em></div>
+  </div>
+  <h2 class="t">내신 등급이 9개에서 5개로 줄었습니다</h2>
+  <p class="lead">아이 학년(2025년 고1 입학)부터 고등학교 내신이
+    <b>9등급 상대평가 → 5등급 상대평가</b>로 바뀌었습니다.
+    자료에는 따로 설명이 없지만, 자료 전체를 이해하는 데 꼭 필요한 배경입니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th class="c">등급</th><th class="c">기존 9등급제 누적비율</th><th class="c">5등급제 누적비율</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1등급</td><td class="c">상위 4%</td><td class="c up">상위 10%</td></tr>
+      <tr><td class="c">2등급</td><td class="c">상위 11%</td><td class="c">상위 34%</td></tr>
+      <tr><td class="c">3등급</td><td class="c">상위 23%</td><td class="c">상위 66%</td></tr>
+      <tr><td class="c">4등급</td><td class="c">상위 40%</td><td class="c">상위 90%</td></tr>
+      <tr><td class="c">5등급</td><td class="c">상위 60%</td><td class="c">100%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">정확한 구간은 학교·과목별 이수자 수에 따라 달라집니다. 수치는 제도 설계 기준입니다.</p>
+
+  <div class="box box--red">
+    <span class="box__k">이것이 뜻하는 바</span>
+    <p><b>1등급 칸이 4%에서 10%로 넓어졌습니다.</b>
+      한 학년 300명 학교라면 1등급이 12명에서 30명이 됩니다.
+      즉 <span class="hl">내신 1등급을 받는 학생이 훨씬 많아집니다.</span></p>
+    <p style="margin-bottom:0">대학 입장에서는 "1.0 대 내신"이 흔해져서 숫자만으로는 줄을 세울 수 없습니다.
+      그래서 <b>같은 1등급이라도 어떤 과목을 들었고, 세특에 무엇이 적혔는지</b>를 읽습니다.
+      이것이 다음 장부터 계속 나오는 <b>정성평가</b>입니다.</p>
+  </div>
+
+  <div class="box box--ok">
+    <span class="box__k">외대부고 학생에게는</span>
+    <p style="margin-bottom:0">불리하기만 한 변화는 아닙니다. 등급 칸이 넓어지면
+      경쟁이 치열한 학교에서 등급이 밀리던 학생이 구제되는 면이 있습니다.
+      다만 그만큼 <b>내신 숫자로 얻을 수 있는 이득도 줄어들어</b>,
+      결국 세특과 수능의 비중이 커집니다.</p>
+  </div>
+</section>
+
+<!-- ══════════ 2장 · 용어 ══════════ -->
+
+<section class="slide" data-grp="2장 · 용어" data-title="전형 네 가지">
+  <div class="head">
+    <div class="eyebrow">2장 · 용어 <span>— 전형의 종류</span></div>
+    <div class="stamp">자료 ②<em>4~6쪽</em></div>
+  </div>
+  <h2 class="t">전형은 결국 네 가지입니다</h2>
+  <p class="lead">복잡해 보이지만 대학이 학생을 뽑는 방법은 네 갈래뿐입니다.
+    이름이 대학마다 달라서 헷갈릴 뿐입니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>전형</th><th>무엇으로 뽑나</th><th>다른 이름들</th></tr></thead>
+    <tbody>
+      <tr><th>학생부교과<br><small>(수시)</small></th>
+        <td><b>내신 등급 숫자</b>가 거의 전부. 계산으로 당락이 정해짐</td>
+        <td>학교추천, 지역균형, 고교추천, 추천형</td></tr>
+      <tr><th>학생부종합<br><small>(수시)</small></th>
+        <td><b>학교생활기록부 전체를 사람이 읽고</b> 평가.
+          세특·교과이수·활동을 봄</td>
+        <td>일반전형(서울대), 활동우수형, 학업우수형,
+          <span class="red">계열적합형</span>, 융합인재, 탐구인재</td></tr>
+      <tr><th>논술<br><small>(수시)</small></th>
+        <td><b>대학이 내는 시험</b> 성적. 자연계는 대부분 수학</td>
+        <td>논술전형, 논술우수자</td></tr>
+      <tr><th>수능<br><small>(정시)</small></th>
+        <td><b>수능 점수</b>. 여기에 학생부를 얹는 대학이 늘고 있음</td>
+        <td>일반전형, 수능위주, 교과우수형</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box box--plain">
+    <span class="box__k">헷갈리기 쉬운 것</span>
+    <p><b>「지역균형」과 「지역인재」는 완전히 다릅니다.</b></p>
+    <p style="margin-bottom:0">· <b>지역균형</b> — 고등학교가 학교당 몇 명씩 추천하는 전형.
+      전국 어느 고등학교나 해당됩니다.<br>
+      · <b>지역인재</b> — <span class="red">그 지역 고등학교를 나온 학생만</span> 지원 가능.
+      의대에서 특히 큰 비중을 차지하며, 수도권 학생은 지원할 수 없습니다.</p>
+  </div>
+
+  <div class="box">
+    <span class="box__k">서울대는 예외입니다</span>
+    <p style="margin-bottom:0">서울대는 <b>수시에 교과전형도 논술도 없습니다.</b>
+      수시 전체가 학생부종합(지역균형 + 일반전형)입니다.
+      자료 ② 18쪽 퀴즈 2번의 답이 바로 이것입니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="2장 · 용어" data-title="점수 용어">
+  <div class="head">
+    <div class="eyebrow">2장 · 용어 <span>— 수능 점수</span></div>
+    <div class="stamp">자료 ②<em>122쪽</em></div>
+  </div>
+  <h2 class="t">원점수 · 표준점수 · 백분위 · 등급</h2>
+  <p class="lead">자료 ② 122쪽에 빈칸으로 남겨 둔 표가 있습니다.
+    설명회에서 강사가 채워 주는 부분이었을 텐데, 여기에 채워 두었습니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>용어</th><th>뜻</th><th>왜 중요한가</th></tr></thead>
+    <tbody>
+      <tr><th>원점수</th><td>실제로 맞힌 점수. 100점 만점</td>
+        <td>대학이 거의 쓰지 않습니다. 시험이 쉬웠는지 어려웠는지를 반영 못 하기 때문</td></tr>
+      <tr><th>표준점수</th>
+        <td>평균에서 얼마나 위에 있는지를 환산한 점수.
+          <b>시험이 어려울수록 높게 나옵니다</b></td>
+        <td><span class="red">연세대·고려대·서강대·성균관대·한양대</span> 등
+          최상위권이 주로 사용. 어려운 과목을 잘 본 학생이 유리</td></tr>
+      <tr><th>백분위</th><td>나보다 아래에 몇 %가 있는지. 0~100</td>
+        <td>서울대 정시 2단계, 고려대 등이 사용.
+          <b>2028학년도 서울대가 표준점수 → 백분위로 바꿉니다</b></td></tr>
+      <tr><th>등급</th><td>백분위를 9칸(영어·한국사는 절대평가)으로 나눈 것</td>
+        <td>수시 <b>수능최저학력기준</b>은 전부 등급으로 정해집니다</td></tr>
+      <tr><th>변환<br>표준점수</th>
+        <td>탐구 과목 간 유·불리를 대학이 자체적으로 보정한 점수</td>
+        <td>대학마다 표가 다릅니다. 자료 ② 126쪽에 어느 대학이 무엇을 쓰는지 정리되어 있습니다</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box box--red">
+    <span class="box__k">2028학년도의 변화</span>
+    <p style="margin-bottom:0">서울대 정시가 <b>표준점수에서 백분위로</b> 바뀝니다.
+      표준점수는 만점 근처에서 점수 차가 크게 벌어지는데, 백분위는 100이 최대라
+      <span class="hl">최상위권끼리의 점수 차가 줄어듭니다.</span>
+      그만큼 나머지 40%인 교과평가에서 승부가 납니다. 6장에서 자세히 다룹니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="2장 · 용어" data-title="수능최저와 실질경쟁률">
+  <div class="head">
+    <div class="eyebrow">2장 · 용어 <span>— 수능최저 · 경쟁률</span></div>
+    <div class="stamp">자료 ②<em>118·119쪽</em></div>
+  </div>
+  <h2 class="t">수능최저와 실질경쟁률</h2>
+
+  <h3>수능최저학력기준</h3>
+  <p>수시에 합격하려면 넘어야 하는 <b>수능 성적의 하한선</b>입니다.
+    수시 서류나 논술을 아무리 잘 봐도 이걸 못 넘기면 <span class="red">무조건 불합격</span>입니다.
+    표기 방법이 암호 같은데 읽는 법은 간단합니다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>표기</th><th>읽는 법</th></tr></thead>
+    <tbody>
+      <tr><th>3개 등급 합 7</th><td>국·수·영·탐 중 잘 본 세 과목의 등급을 더해 7 이하 (예: 2+2+3)</td></tr>
+      <tr><th>4개 합 5</th><td>네 과목 등급의 합이 5 이하. 사실상 1등급 세 개 + 2등급 하나</td></tr>
+      <tr><th>1등급 3개</th><td>세 과목이 각각 1등급. 의대 교과전형에서 흔한 최고 난도 기준</td></tr>
+      <tr><th>(1)</th><td>한국사 등급 조건. 예: 3개 합 4(1) → 한국사 1등급 필요</td></tr>
+      <tr><th>(절사) / (과탐절사)</th><td>탐구 두 과목의 평균 등급에서 소수점을 버림</td></tr>
+      <tr><th>수포함 / 수과 필수</th><td>반드시 수학(또는 수학·과학)을 포함해서 계산</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>실질경쟁률 — 겉보기 숫자에 속지 마세요</h3>
+  <p>자료 ② 119쪽에 2025학년도 고려대 논술의 실제 숫자가 있습니다.</p>
+  <div class="figs">
+    <div class="fig"><div class="fig__n">64.88<span style="font-size:16px">:1</span></div>
+      <div class="fig__l">명목 경쟁률<br>모집 361명 / 지원 23,421명</div></div>
+    <div class="fig"><div class="fig__n blu">57.2<span style="font-size:16px">%</span></div>
+      <div class="fig__l">결시율<br>시험장에 오지 않음</div></div>
+    <div class="fig"><div class="fig__n blu">51.7<span style="font-size:16px">%</span></div>
+      <div class="fig__l">수능최저 충족률<br>기준을 넘긴 비율</div></div>
+    <div class="fig"><div class="fig__n red">9.13<span style="font-size:16px">:1</span></div>
+      <div class="fig__l">실질 경쟁률<br>실제로 겨루는 상대</div></div>
+  </div>
+  <p>60대 1로 보이던 경쟁률이 실제로는 <b>9대 1</b>이었습니다.
+    시험을 보러 오지 않는 사람이 절반이 넘고, 온 사람 중에서도 절반은 수능최저를 못 맞춥니다.</p>
+  <div class="box box--ok">
+    <span class="box__k">그래서</span>
+    <p style="margin-bottom:0">논술 경쟁률 숫자에 겁먹을 필요는 없습니다.
+      다만 뒤집어 말하면 <b>수능최저를 맞추는 것 자체가 이미 절반의 승부</b>라는 뜻입니다.
+      수시를 준비해도 수능 공부를 놓을 수 없는 이유가 여기 있습니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="2장 · 용어" data-title="세특 · 교과이수 · 정성평가">
+  <div class="head">
+    <div class="eyebrow">2장 · 용어 <span>— 학생부 용어</span></div>
+    <div class="stamp">자료 ②<em>100쪽</em></div>
+  </div>
+  <h2 class="t">세특 · 교과이수 · 정성평가</h2>
+
+  <h3>세특 (세부능력 및 특기사항)</h3>
+  <p>과목 선생님이 <b>"이 학생이 이 수업에서 무엇을 어떻게 했는지"</b>를 문장으로 적어 주는 칸입니다.
+    수상경력·동아리·봉사가 대입에서 빠진 지금, <span class="hl">학생부에서 사실상 가장 중요한 항목</span>입니다.
+    자료 ① 1쪽 여백에 강사가 <b>「세특 참고 — 서울대 / 포스텍 / 연세대 / 고려대 계열적합 / 성균관대 / KAIST」</b>라고
+    적어 둔 것은, 이 대학들이 세특을 특히 비중 있게 읽는다는 뜻입니다.</p>
+
+  <h3>교과이수 (권장 이수과목)</h3>
+  <p>"이 학과에 오려면 고등학교에서 이런 과목은 듣고 왔으면 좋겠다"고 대학이 공표한 목록입니다.
+    2022 개정 교육과정이 적용되면서 대학들이 학과별로 발표했습니다. 7장에서 다룹니다.</p>
+
+  <h3>정량평가와 정성평가</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>정량평가</th><th>정성평가</th></tr></thead>
+    <tbody>
+      <tr><th>방식</th><td>등급을 점수로 환산해 계산</td><td>사람이 내용을 읽고 판단</td></tr>
+      <tr><th>결과</th><td>같은 등급이면 같은 점수</td>
+        <td>같은 등급이어도 <b>다른 점수</b></td></tr>
+      <tr><th>쓰는 곳</th><td>교과전형, 고려대·중앙대·서강대 정시 일부</td>
+        <td>학생부종합 전체, 서울대·연세대·한양대 정시</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>학생부에서 이미 지워진 항목들</h3>
+  <p>자료 ② 100쪽에 정리되어 있습니다. 아래 항목은 <span class="red">대입에 반영되지 않습니다.</span>
+    여기에 시간을 쓰지 않도록 아이와 이야기해 두세요.</p>
+  <ul class="tick">
+    <li>수상경력</li>
+    <li>자율동아리</li>
+    <li>개인 봉사활동 실적 <small>(학교 주관 봉사는 반영)</small></li>
+    <li>영재교육·발명교육 이수</li>
+    <li>독서활동상황</li>
+  </ul>
+  <p>남는 것은 <b>교과 세특 + 창의적 체험활동(자율·진로) + 행동특성 및 종합의견</b>입니다.
+    사실상 <span class="hl">수업이 전부</span>라고 보시면 됩니다.</p>
+</section>
+
+<!-- ══════════ 3장 · 큰 그림 ══════════ -->
+
+<section class="slide" data-grp="3장 · 큰 그림" data-title="전국 80% vs 상위권 59%">
+  <div class="head">
+    <div class="eyebrow">3장 · 큰 그림 <span>— 수시와 정시의 비율</span></div>
+    <div class="stamp">자료 ②<em>7·11쪽</em></div>
+  </div>
+  <h2 class="t">"수시가 80%"라는 말에 속지 마세요</h2>
+  <p class="lead">뉴스에서 흔히 듣는 "수시 80%, 정시 20%"는 <b>전국 모든 대학</b>을 합한 숫자입니다.
+    우리가 보는 대학에서는 전혀 다릅니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>2027학년도 기준</th><th class="c">교과</th><th class="c">학종</th>
+      <th class="c">논술</th><th class="c">실기·기타</th><th class="c">정시</th></tr></thead>
+    <tbody>
+      <tr><th>전국 모든 대학</th><td class="c">45.3%</td><td class="c">23.7%</td>
+        <td class="c">3.7%</td><td class="c">7.7%</td><td class="c">19.7%</td></tr>
+      <tr><th>서울 주요 15개 대학</th><td class="c">11.5%</td><td class="c up">35.5%</td>
+        <td class="c">9.1%</td><td class="c">3.2%</td><td class="c up">40.7%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ② 7쪽. 전국 기준으로는 교과전형이 절반 가까이지만,
+    상위 15개 대학에서는 교과가 11.5%에 불과하고 학종과 정시가 압도적입니다.</p>
+
+  <h3>상위 7개 대학 · 자연계열만 따로 보면</h3>
+  <div class="tw"><table>
+    <thead><tr><th>2027학년도 자연계열</th><th class="c">교과</th><th class="c">학종</th>
+      <th class="c">논술</th><th class="c">정시</th><th class="c">합계</th></tr></thead>
+    <tbody>
+      <tr><th>서·연·고·서강·성대·한양·이화</th>
+        <td class="c n">1,272</td><td class="c n">4,571</td><td class="c n">942</td>
+        <td class="c n">4,594</td><td class="c n">11,379</td></tr>
+      <tr><th>비율</th><td class="c">11.2%</td><td class="c up">40.2%</td>
+        <td class="c">8.3%</td><td class="c up">40.4%</td><td class="c">100%</td></tr>
+      <tr><th>서울대·연세대·고려대만</th>
+        <td class="c n">591</td><td class="c n">2,493</td><td class="c n">373</td>
+        <td class="c n">2,339</td><td class="c n">5,796</td></tr>
+      <tr><th>비율</th><td class="c">10.2%</td><td class="c up">43.0%</td>
+        <td class="c">6.4%</td><td class="c">40.4%</td><td class="c">100%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ② 11쪽. SKY로 좁힐수록 <b>학생부종합의 비중이 더 커집니다.</b></p>
+
+  <div class="box box--red">
+    <span class="box__k">결론</span>
+    <p style="margin-bottom:0">상위권 자연계열에서 문은 크게 <b>학생부종합(40%)</b>과
+      <b>정시(40%)</b> 두 개입니다. 논술은 8%, 교과는 11%이고
+      그 교과 11%는 대부분 일반고 몫입니다.
+      <span class="hl">둘 중 하나만 준비하는 전략은 성립하지 않습니다.</span></p>
+  </div>
+</section>
+
+<section class="slide" data-grp="3장 · 큰 그림" data-title="인원은 늘고 있다">
+  <div class="head">
+    <div class="eyebrow">3장 · 큰 그림 <span>— 추세</span></div>
+    <div class="stamp">자료 ①<em>28·29·30쪽</em></div>
+  </div>
+  <h2 class="t">문 자체는 계속 넓어지고 있습니다</h2>
+  <p class="lead">불안한 소식만 있는 것은 아닙니다.
+    상위 7개 대학의 선발 인원은 해마다 늘고 있습니다.</p>
+
+  <h3>학생부중심 전형 선발 인원 (자연계열)</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="c">2023</th><th class="c">2024</th><th class="c">2025</th>
+      <th class="c">2026</th><th class="c">2027</th><th class="c">2028</th></tr></thead>
+    <tbody><tr>
+      <td class="c n">5,192</td><td class="c n">5,432</td><td class="c n">5,632</td>
+      <td class="c n">5,753</td><td class="c n">5,860</td><td class="c n up">6,575</td>
+    </tr></tbody>
+  </table></div>
+  <p class="cap">자료 ① 28쪽. 5년 사이 약 <b>1,380명</b>이 늘었고,
+    특히 2027 → 2028에서 한 번에 715명이 증가했습니다.</p>
+
+  <h3>논술전형 선발 인원 (자연계열)</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th class="c">2025</th><th class="c">2026</th>
+      <th class="c">2027</th><th class="c">2028</th></tr></thead>
+    <tbody>
+      <tr><th>연세대</th><td class="c n">261</td><td class="c n">234</td>
+        <td class="c n">189</td><td class="c n up">234</td></tr>
+      <tr><th>고려대</th><td class="c n">191</td><td class="c n">187</td>
+        <td class="c n">189</td><td class="c n">188</td></tr>
+      <tr><th>서강대</th><td class="c n">64</td><td class="c n">64</td>
+        <td class="c n">64</td><td class="c n">63</td></tr>
+      <tr><th>성균관대</th><td class="c n">236</td><td class="c n">179+25</td>
+        <td class="c n">179+25</td><td class="c n">176+44</td></tr>
+      <tr><th>한양대</th><td class="c n">144</td><td class="c n">153</td>
+        <td class="c n">153</td><td class="c n up">182</td></tr>
+      <tr><th>이화여대</th><td class="c n">125</td><td class="c n">130</td>
+        <td class="c n">130</td><td class="c n">131</td></tr>
+      <tr><th>합계</th><td class="c n">1,021</td><td class="c n">972</td>
+        <td class="c n">929</td><td class="c n up">1,018</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 29쪽. 2027학년도에 줄었던 논술 인원이 <b>2028학년도에 다시 늘었습니다.</b>
+    연세대가 45명, 한양대가 29명 증가한 것이 눈에 띕니다.</p>
+
+  <div class="box">
+    <span class="box__k">읽는 법</span>
+    <p style="margin-bottom:0">인원이 늘어난 전형은 그만큼 문이 넓어진 것입니다.
+      다만 <b>모집인원 증가는 지원자 증가로 바로 상쇄되는 경우가 많습니다.</b>
+      숫자는 참고만 하시고, 아이에게 맞는 전형을 고르는 판단이 먼저입니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="3장 · 큰 그림" data-title="우리 아이의 좌표">
+  <div class="head">
+    <div class="eyebrow">3장 · 큰 그림 <span>— 우리의 위치</span></div>
+    <div class="stamp">자료 ②<em>6쪽</em></div>
+  </div>
+  <h2 class="t">외대부고 이과반 학생의 현실적인 세 갈래</h2>
+  <p class="lead">자료 ② 6쪽에 <b>고교 유형 × 전형별 유·불리 표</b>가 있습니다.
+    세로축이 학교 수준, 가로축이 전형이고, 강사가 화살표로 유·불리를 표시해 두었습니다.
+    전국단위 자사고인 외대부고의 구조적 위치를 정리하면 이렇습니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>전형</th><th class="c">가능성</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><th>학생부교과</th><td class="c red">사실상 불가</td>
+        <td>내신 등급 숫자만으로 계산합니다. 전국에서 모인 학생들과 겨루는 학교에서
+          1.0대 내신을 만들기 어렵고, 만들어도 일반고와 같은 잣대로 비교당합니다</td></tr>
+      <tr><th>학생부종합</th><td class="c up">주력</td>
+        <td>내용을 읽는 평가라 <b>교육과정·세특의 밀도</b>가 평가에 반영됩니다.
+          특히 <span class="red">계열적합형</span> 계열의 전형은 특목·자사고를 염두에 둔 유형입니다</td></tr>
+      <tr><th>논술</th><td class="c up">유효</td>
+        <td>내신을 거의 반영하지 않거나 반영해도 영향이 미미합니다.
+          수학 실력이 있으면 학교 유형과 무관하게 승부가 됩니다</td></tr>
+      <tr><th>정시</th><td class="c up">전통적 주력</td>
+        <td>다만 <b>2028학년도부터 학생부가 들어옵니다.</b>
+          서울대는 40%. 내신을 완전히 버릴 수 없게 되었습니다</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box box--ok">
+    <span class="box__k">고려대 계열적합형 — 실제 숫자로 확인되는 문</span>
+    <p>자료 ② 146쪽 의대 학종 입시결과를 보면 고려대의 세 전형이 나란히 있습니다.
+      강사가 여백에 각각 <b>일반고 / 명문고 / 자사고</b>라고 메모해 두었습니다.</p>
+    <div class="tw"><table>
+      <thead><tr><th>고려대 의과대학 학종</th><th class="c">2024 (50%컷)</th>
+        <th class="c">2025 (50%컷)</th><th class="c">메모</th></tr></thead>
+      <tbody>
+        <tr><th>학교추천</th><td class="c">1.06</td><td class="c">1.05</td><td class="c">일반고</td></tr>
+        <tr><th>학업우수</th><td class="c">1.15</td><td class="c">1.21</td><td class="c">명문고</td></tr>
+        <tr><th>계열적합</th><td class="c up">1.78</td><td class="c up">1.66</td>
+          <td class="c red">자사고</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-bottom:0">계열적합형은 같은 대학·같은 학과인데 <b>내신 컷이 0.6등급 이상 낮습니다.</b>
+      내신 숫자보다 교육과정과 탐구 내용을 본다는 뜻이고,
+      이것이 자사고 학생에게 열려 있는 실질적인 문입니다.</p>
+  </div>
+</section>
+
+<!-- ══════════ 4장 · 학생부종합 ══════════ -->
+
+<section class="slide" data-grp="4장 · 학생부종합" data-title="학종이 최대 관문인 이유">
+  <div class="head">
+    <div class="eyebrow">4장 · 학생부종합 <span>— 왜 최대 관문인가</span></div>
+    <div class="stamp">자료 ②<em>11·14쪽</em></div>
+  </div>
+  <h2 class="t">학생부종합이 가장 큰 문입니다</h2>
+  <p class="lead">상위권 자연계열에서 학생부종합은 40.2%,
+    서울대·연세대·고려대만 보면 43.0%입니다. 단일 전형 중 가장 큽니다.
+    그리고 <b>서울대 수시는 100% 학생부종합</b>입니다.</p>
+
+  <h3>2028학년도 주요 대학 학생부종합 전형 이름</h3>
+  <div class="tw"><table>
+    <thead><tr><th>대학</th><th>전형 이름</th><th class="c">수능최저</th></tr></thead>
+    <tbody>
+      <tr><th>서울대</th><td>지역균형 / 일반전형 / 기회균형</td><td class="c">지역균형만 있음</td></tr>
+      <tr><th>연세대</th><td>활동우수형 / 국제형 / <span class="red">추천형(교과)</span></td>
+        <td class="c">활동우수형 있음</td></tr>
+      <tr><th>고려대</th><td>학업우수형 / <span class="red">계열적합형</span> / 학교추천(교과)</td>
+        <td class="c">계열적합형 <b>없음</b></td></tr>
+      <tr><th>서강대</th><td>일반 Ⅰ / 일반 Ⅱ</td><td class="c">없음</td></tr>
+      <tr><th>성균관대</th><td>융합인재 / 탐구인재 / 성균인재 / 과학인재</td><td class="c">일부</td></tr>
+      <tr><th>한양대</th><td>학종(추천형 · 면접형)</td><td class="c">전형별 상이</td></tr>
+      <tr><th>이화여대</th><td>서류형 / 면접형</td><td class="c">전형별 상이</td></tr>
+      <tr><th>중앙대</th><td>탐구형인재 / 융합형인재 / 최저있는학종</td><td class="c">전형별 상이</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 47쪽 「2028학년도 주요대학 수시모집 전형」 표를 옮긴 것입니다.
+    각 전형의 수능최저 유무와 면접 유무가 함께 정리되어 있으니 원자료를 확인해 보세요.</p>
+
+  <div class="box box--red">
+    <span class="box__k">전형 이름에 담긴 뜻</span>
+    <p style="margin-bottom:0"><b>「계열적합」「탐구인재」「과학인재」</b>처럼 학문 성격이 붙은 전형은
+      대체로 <span class="hl">내신 숫자보다 전공 관련 교육과정과 탐구 활동을 보는 전형</span>입니다.
+      수능최저가 없는 경우가 많고, 대신 <b>면접이 있습니다.</b>
+      반대로 「학교추천」「지역균형」처럼 추천이 붙으면 내신 중심입니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="4장 · 학생부종합" data-title="대학은 무엇을 평가하나">
+  <div class="head">
+    <div class="eyebrow">4장 · 학생부종합 <span>— 평가 요소</span></div>
+    <div class="stamp">자료 ②<em>102~114쪽</em></div>
+  </div>
+  <h2 class="t">대학이 학생부에서 실제로 보는 것</h2>
+  <p class="lead">자료 ② 102~114쪽에 대학별 평가요소와 비중이 원문 그대로 실려 있습니다.
+    용어는 다르지만 구조는 놀랄 만큼 비슷합니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>대학</th><th>평가 요소와 비중</th></tr></thead>
+    <tbody>
+      <tr><th>고려대<br><small>2026</small></th>
+        <td>학업역량 <b>40~50%</b> (교과 수준 70%) · 자기계발역량 30~40% · 공동체역량 20~30%<br>
+          <small>전형별로 비중이 다릅니다. 계열적합형은 학업역량 50%</small></td></tr>
+      <tr><th>성균관대<br><small>2026</small></th>
+        <td>학업역량 <b>40%</b> (학업수월성 200 + 학업충실성 200) ·
+          탐구역량 <b>40%</b> (탐구잠재력 200 + 탐구수월성 200) ·
+          잠재역량 20% (잠재역량 100 + 공동체의식 100)</td></tr>
+      <tr><th>서강대<br><small>2026</small></th>
+        <td>학업역량 <b>50%</b> · 성장가능성 30% · 공동체역량 20%<br>
+          <small>1,000점 만점으로 환산</small></td></tr>
+      <tr><th>중앙대<br><small>2026</small></th>
+        <td>융합형: 학업 50 / 진로탐구 30 / 공동체 20<br>
+          탐구형: 학업 40 / <b>탐구 40</b> / 공동체 20</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box">
+    <span class="box__k">공통 구조</span>
+    <p style="margin-bottom:0">어느 대학이든 <b>① 학업역량(공부를 얼마나 깊이 했나)</b>이 40~50%로 가장 크고,
+      <b>② 탐구·진로역량(전공 관련해서 무엇을 파고들었나)</b>이 30~40%,
+      <b>③ 공동체역량(협업·태도)</b>이 20% 정도입니다.
+      ①과 ②를 합치면 <span class="hl">80%가 수업과 탐구</span>입니다.</p>
+  </div>
+
+  <h3>성균관대가 제시한 질문 세 개</h3>
+  <p>자료 ② 104쪽에 성균관대가 평가할 때 던지는 질문이 그대로 적혀 있습니다.
+    학생부를 점검할 때 이 세 질문으로 읽어 보시면 됩니다.</p>
+  <ul class="tick">
+    <li>우리 대학에 입학할 만한 충분한 학업능력을 보여주는가</li>
+    <li>관심 분야에 대한 흥미와 깊이를 이룰 만큼 노력이 있는가</li>
+    <li>자기주도적 리더가 될 자질 및 발전가능성이 있는가</li>
+  </ul>
+</section>
+
+<section class="slide" data-grp="4장 · 학생부종합" data-title="세특 관리의 핵심">
+  <div class="head">
+    <div class="eyebrow">4장 · 학생부종합 <span>— 세특</span></div>
+    <div class="stamp">자료 ②<em>94·95·100쪽</em></div>
+  </div>
+  <h2 class="t">세특에서 승부가 납니다</h2>
+  <p class="lead">비교과가 대부분 사라진 지금, 학생부종합은 사실상
+    <b>「교과 세특 읽기 대회」</b>입니다. 자료 ② 94쪽에
+    학종에서 교과등급을 어떻게 정성평가하는지 항목이 나와 있습니다.</p>
+
+  <h3>대학이 교과등급을 놓고 던지는 질문 (자료 ② 94쪽)</h3>
+  <ul class="tick">
+    <li><b>학년별 성적 추이</b> — 오르고 있는가, 떨어지고 있는가</li>
+    <li><b>전공 관련 교과의 등급</b> — 지망 학과와 연결된 과목은 잘했는가</li>
+    <li><b>선택과목 이수 현황</b> — 어려운 과목을 피하지 않았는가</li>
+    <li><b>교과 성적이 가장 좋은 학기와 성적은?</b></li>
+    <li><b>포기한 과목이 있는가</b></li>
+    <li><b>과목별 평균 원점수 · 수강자 수 · A 비율</b> — 그 등급이 나온 맥락</li>
+  </ul>
+
+  <div class="box box--ok">
+    <span class="box__k">자료 ② 95쪽에 있는 대학의 답변</span>
+    <p style="margin-bottom:0">"성적이 꼭 향상되어야만 좋은 평가를 받나요?"라는 질문에 대한 답이
+      원문 그대로 실려 있습니다. 요지는 <b>성적이 향상된 경우보다 긍정적인 평가를 받을 수 있는
+      경우가 있다</b>는 것입니다. 어려운 과목을 선택해 수강자가 적은 상황에서 등급이 낮아졌다면
+      그 맥락을 함께 평가하며, 반대로 <span class="hl">단순히 등급을 잘 받기 위해
+      쉬운 과목만 골랐다면 긍정적으로 평가받지 못합니다.</span></p>
+  </div>
+
+  <h3>학부모가 실제로 할 수 있는 일</h3>
+  <p>세특은 선생님이 쓰시는 것이라 학부모가 직접 손댈 수 없습니다.
+    다만 아이가 <b>수업 중 발표·과제·탐구보고서에 무엇을 담을지</b>는 아이가 정합니다.
+    학기 시작 전에 아이와 함께 "이번 학기에 이 과목에서 무엇을 파볼까"를 한 번 이야기하는 것,
+    그것이 학부모가 할 수 있는 가장 실질적인 일입니다.</p>
+  <p>지망 분야가 의약계열이라면 <b>생명과학·화학 계열 과목</b>에서
+    깊이 있는 탐구 흔적이 남는 것이 자연스럽습니다.
+    다만 억지로 모든 과목을 의학과 연결하는 것은 오히려 부자연스럽게 읽힙니다.</p>
+</section>
+
+<!-- ══════════ 5장 · 논술 ══════════ -->
+
+<section class="slide" data-grp="5장 · 논술" data-title="2028 논술 지형">
+  <div class="head">
+    <div class="eyebrow">5장 · 논술 <span>— 지형</span></div>
+    <div class="stamp">자료 ①<em>1·5·29쪽</em></div>
+  </div>
+  <h2 class="t">2028학년도 논술 — 연세대가 변수입니다</h2>
+  <p class="lead">자료 ① 1쪽 맨 위 여백에 강사가 가장 먼저 적어 둔 메모가
+    <b>「연세대 — 논술 최저 X, 수리 + 통합과학」</b>입니다.
+    설명회에서 첫 번째로 강조한 내용이라는 뜻입니다.</p>
+
+  <div class="box box--red">
+    <span class="box__k">연세대 논술의 두 가지 특징</span>
+    <p><b>1. 수능최저학력기준이 없습니다.</b> 수능 성적과 무관하게 논술 성적만으로 뽑습니다.
+      그래서 지원자가 몰리고 경쟁률이 극단적으로 높습니다.
+      대신 <span class="hl">수능을 망쳐도 기회가 남는 유일한 상위권 전형</span>이기도 합니다.</p>
+    <p style="margin-bottom:0"><b>2. 시험 과목이 「수리 + 통합과학」입니다.</b>
+      2028 수능 체제에 맞춰 통합과학이 들어왔습니다.
+      과탐 Ⅱ과목을 따로 파던 준비 방식이 통하지 않습니다.</p>
+  </div>
+
+  <h3>자연계 논술 시험 과목 (자료 ① 5쪽)</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="c">논술 100%<br><small>내신 미반영</small></th>
+      <th class="c">서강대</th><th class="c">한양대</th>
+      <th class="c">중앙대·동국대</th><th class="c">전 과목 반영</th></tr></thead>
+    <tbody><tr>
+      <td>연세대 · 고려대 · 성균관대 · 이화여대 · 경희대 · 시립대 ·
+        한국외대 · 건국대</td>
+      <td class="c">상위 12과목</td><td class="c">출결</td>
+      <td class="c">상위 5과목 / 10과목</td>
+      <td class="c">숙명여대 · 아주대 · 인하대 · 경북대</td>
+    </tr></tbody>
+  </table></div>
+  <p class="cap">자료 ① 5쪽 하단(2028학년도 표). 상위권 대부분이 <b>논술 100%</b>이거나
+    내신을 반영해도 상위 몇 과목만 봅니다. 자사고 학생에게 논술이 유효한 이유입니다.</p>
+
+  <h3>2028학년도 논술 수능최저 (일반 학과)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>수능최저 없음</th><th>비교적 낮음</th><th>높음</th></tr></thead>
+    <tbody><tr>
+      <td><b>연세대</b><br>서울시립대<br>중앙대 창의형</td>
+      <td>경희대 2개 합 5<br>이화여대 2개 합 5(수학 포함)<br>동국대 2개 합 5<br>숙명여대 2개 합 5(1)</td>
+      <td>고려대 4개 합 8(1)<br>한양대 3개 등급 합 7(1)<br>서강대 3개 등급 합 7(1)<br>
+        성균관대 3개 합 5 또는 3개 합 6<br>중앙대 일반 3개 합 6</td>
+    </tr></tbody>
+  </table></div>
+  <p class="cap">자료 ② 116~117쪽 기준입니다. 2028학년도 확정 기준은 각 대학 모집요강에서
+    반드시 다시 확인하세요.</p>
+</section>
+
+<section class="slide" data-grp="5장 · 논술" data-title="논술 출제범위의 함정">
+  <div class="head">
+    <div class="eyebrow">5장 · 논술 <span>— 출제범위</span></div>
+    <div class="stamp">자료 ①<em>94쪽</em></div>
+  </div>
+  <h2 class="t">수능에서 빠진 과목이 논술에는 남아 있습니다</h2>
+  <p class="lead">이 장은 놓치기 쉬운데 대단히 중요합니다.
+    2028학년도 수능에서 <b>미적분Ⅱ와 기하는 출제되지 않습니다.</b>
+    그런데 논술은 대학이 범위를 정하기 때문에 <span class="red">여전히 출제하는 대학이 있습니다.</span></p>
+
+  <div class="tw"><table>
+    <thead><tr><th class="c">대수 · 미적분Ⅰ · 확률과통계<br><small>(= 수능 범위와 동일)</small></th>
+      <th class="c">＋ 기하 · 미적분Ⅱ</th><th class="c">＋ 미적분Ⅱ</th></tr></thead>
+    <tbody><tr>
+      <td class="c">건국대<br>경북대<br>덕성여대</td>
+      <td class="c up"><b>연세대<br>경희대<br>동국대</b></td>
+      <td class="c up"><b>고려대 세종</b></td>
+    </tr></tbody>
+  </table></div>
+  <p class="cap">자료 ① 94쪽. 의약계열 논술의 수학 출제범위입니다.
+    자료 ② 142쪽에는 연도별 변화가 함께 정리되어 있습니다.</p>
+
+  <div class="box box--red">
+    <span class="box__k">이것이 뜻하는 바</span>
+    <p style="margin-bottom:0">아이가 <b>연세대·경희대 논술</b>을 생각하고 있다면,
+      수능에는 나오지 않는 <b>미적분Ⅱ와 기하를 따로 공부해야 합니다.</b>
+      수능 공부만으로는 시험지를 풀 수 없습니다.
+      이건 학원 커리큘럼을 정할 때 반드시 확인해야 할 사항입니다.
+      반대로 논술을 안 볼 생각이라면 그 시간을 아낄 수 있습니다.</p>
+  </div>
+
+  <h3>논술 유형도 대학마다 다릅니다</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="c">수학만</th><th class="c">수학＋과학</th>
+      <th class="c">수학＋의학논술</th><th class="c">수학＋국어</th></tr></thead>
+    <tbody><tr>
+      <td class="c">대부분의 대학</td>
+      <td class="c">경희대(택1)<br>아주대(생명)</td>
+      <td class="c">경북대(생명)</td>
+      <td class="c">건국대 수의예</td>
+    </tr></tbody>
+  </table></div>
+  <p class="cap">자료 ① 94쪽 상단. 지원할 대학이 정해지면 유형부터 확인하세요.</p>
+</section>
+
+<!-- ══════════ 6장 · 교과와 정시 ══════════ -->
+
+<section class="slide" data-grp="6장 · 교과와 정시" data-title="교과전형 — 우리와의 거리">
+  <div class="head">
+    <div class="eyebrow">6장 · 교과와 정시 <span>— 교과전형</span></div>
+    <div class="stamp">자료 ①<em>3쪽</em></div>
+  </div>
+  <h2 class="t">교과전형은 왜 우리 이야기가 아닌가</h2>
+  <p class="lead">교과전형은 <b>내신 등급을 점수로 환산해 계산</b>하는 전형입니다.
+    같은 1.3등급이면 어느 학교를 나왔든 같은 점수입니다.
+    전국에서 모인 학생과 겨루는 학교에서는 구조적으로 불리합니다.</p>
+
+  <p>그래도 알아 두시면 좋은 이유가 두 가지입니다.
+    첫째, 상위권 교과전형에는 대체로 <b>수능최저가 붙어 있어</b> 수능 공부의 목표선이 됩니다.
+    둘째, 교과전형에도 <b>정성평가가 섞이기 시작했습니다.</b></p>
+
+  <h3>2028학년도 교과전형 구조 (자료 ① 3쪽)</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>내신만 반영</th><th>내신＋서류(정성)</th><th>내신＋출결</th></tr></thead>
+    <tbody>
+      <tr><th class="up">수능최저<br>있음</th>
+        <td>—</td>
+        <td>연세대 추천형<br>성균관대 추천인재 (정량 7＋정성 3)<br>
+          한양대 추천형 (교과 60＋정성 40)<br>
+          이화여대 고교추천 (교과 80＋서류 15＋출결 5)<br>
+          경희대 지역균형 (교과 70＋교과종합평가 30)<br>
+          서울시립대 지역균형 (서류 40)</td>
+        <td>서강대 지역균형 (출결 10%)<br>중앙대 지역균형 (출결 10%)</td></tr>
+      <tr><th>수능최저<br>없음</th>
+        <td>—</td>
+        <td>고려대 학교추천 (교과 80＋서류 20)</td>
+        <td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 3쪽. 표 아래에 각 대학이 서류에서 무엇을 보는지도 적혀 있습니다.
+    연세대는 <b>교과학습발달상황(등급·성취도 제외)＋출결</b>,
+    고려대는 <b>학생부 종합평가</b>, 한양대는 <b>교육과정의 충실한 이수와 종합 성취도</b>입니다.</p>
+
+  <div class="box">
+    <span class="box__k">눈여겨볼 점</span>
+    <p style="margin-bottom:0">순수하게 내신 숫자만 보는 대학이 <b>상위권에는 이제 거의 없습니다.</b>
+      전부 서류나 출결이 섞여 있습니다. 내신 5등급제로 숫자 변별이 어려워졌기 때문입니다.
+      교과전형조차 학생부를 읽는 쪽으로 이동하고 있다는 신호입니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="6장 · 교과와 정시" data-title="서울대 정시가 바뀐다">
+  <div class="head">
+    <div class="eyebrow">6장 · 교과와 정시 <span>— 서울대 정시</span></div>
+    <div class="stamp">자료 ①<em>65·77쪽</em></div>
+  </div>
+  <h2 class="t">서울대 정시 — 이번 자료에서 가장 큰 변화</h2>
+  <p class="lead">자료 ① 65쪽에 2027학년도와 2028학년도를 나란히 놓은 비교표가 있습니다.
+    한 줄도 빠짐없이 바뀌었습니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th></th><th class="c">2027학년도</th><th class="c">2028학년도</th></tr></thead>
+    <tbody>
+      <tr><th>1단계 수능</th><td class="c">국·수·탐 <b>표준점수</b></td>
+        <td class="c up"><b>등급</b> (국·수·탐·영·한국사)</td></tr>
+      <tr><th>2단계 수능</th><td class="c">국·수·탐 표준점수</td>
+        <td class="c up"><b>백분위</b> (국·수·탐) · 영어는 감점</td></tr>
+      <tr><th>1단계 선발</th><td class="c">2배수</td><td class="c up"><b>3배수</b></td></tr>
+      <tr><th>선발 방법</th><td class="c">수능 80 ＋ 교과 20</td>
+        <td class="c up"><b>수능 60 ＋ 교과 40</b></td></tr>
+      <tr><th>교과평가 등급</th><td class="c">A · B · C</td>
+        <td class="c up"><b>A＋ · A · B＋ · B · C＋ · C</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 65쪽. 자료 ② 125쪽에도 같은 표가 있습니다.</p>
+
+  <h3>이 다섯 줄을 한 문장으로 옮기면</h3>
+  <div class="box box--red">
+    <p><b>1단계가 등급으로, 3배수로 넓어졌습니다.</b>
+      수능 만점에 가깝지 않아도 1단계는 통과할 수 있습니다.
+      자료 ① 1쪽 여백에 강사가 <b>"등급이므로 백점 아니어도 된다"</b>고 적어 둔 것이 이 뜻입니다.</p>
+    <p style="margin-bottom:0"><b>대신 최종 당락은 학생부에서 갈립니다.</b>
+      교과 반영이 20에서 40으로 두 배가 되었고, 등급 칸도 3개에서 6개로 세분화됐습니다.
+      <span class="hl">정시로 서울대를 가려 해도 학교생활기록부가 필요합니다.</span></p>
+  </div>
+
+  <h3>서울대 정시 교과평가는 무엇을 보나</h3>
+  <p>자료 ① 6쪽에 정리되어 있습니다. <b>평가자 2인의 평균</b>으로 매기며,
+    평가 대상은 <b>과목 이수 내용 · 교과 성취도 · 세부능력 및 특기사항(＋출결)</b>입니다.
+    즉 정시 지원자의 학생부도 사람이 읽습니다.</p>
+  <p>2027학년도 기준 환산 점수는 공통 A＋ 40점 / A 39 / B＋ 38 / B 37 / C＋ 36 / C 35였습니다.
+    한 등급 차이가 1점씩이라 작아 보이지만, 40점 만점 비중이라 실제 영향은 큽니다.</p>
+</section>
+
+<section class="slide" data-grp="6장 · 교과와 정시" data-title="정시 수능 반영비율">
+  <div class="head">
+    <div class="eyebrow">6장 · 교과와 정시 <span>— 반영비율</span></div>
+    <div class="stamp">자료 ①<em>77쪽</em></div>
+  </div>
+  <h2 class="t">2028 정시 — 대학마다 무기가 다릅니다</h2>
+  <p class="lead">자료 ① 77쪽 표를 자연계열 기준으로 정리했습니다.
+    같은 수능 점수라도 어느 대학에 유리한지가 여기서 갈립니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>대학</th><th class="c">군</th><th>전형 방법</th>
+      <th class="c">국어</th><th class="c">수학</th><th class="c">영어</th>
+      <th class="c">통사</th><th class="c">통과</th><th class="c">활용</th></tr></thead>
+    <tbody>
+      <tr><th>서울대</th><td class="c">나</td><td>1단계 수능(3배수)<br>2단계 수능60＋교과40</td>
+        <td class="c n">100</td><td class="c n up">120</td><td class="c">감점</td>
+        <td class="c n">30</td><td class="c n">50</td><td class="c">등급→백분위</td></tr>
+      <tr><th>연세대</th><td class="c">가</td><td>수능 90 ＋ 학생부 10</td>
+        <td class="c n">200</td><td class="c n up">300</td><td class="c n">100</td>
+        <td class="c n">100</td><td class="c n">200</td><td class="c">표준점수</td></tr>
+      <tr><th>고려대</th><td class="c">가</td><td>일반 수능 100%<br>교과우수 수능80＋교과20</td>
+        <td class="c n">200</td><td class="c n up">240</td><td class="c">감점</td>
+        <td class="c n" colspan="2">탐구 200</td><td class="c">표점 / 백분위</td></tr>
+      <tr><th>서강대</th><td class="c">나·다</td><td>일반 수능 100%<br>지균 수능80＋교과·출결20</td>
+        <td class="c n">1.2</td><td class="c n up">1.4</td><td class="c">가산</td>
+        <td class="c n" colspan="2">0.4</td><td class="c">표점＋변표</td></tr>
+      <tr><th>성균관대</th><td class="c">가·나·다</td><td>수능 100%</td>
+        <td class="c" colspan="5">모집단위별로 상이 (수학 30~45%)</td><td class="c">자체 변표</td></tr>
+      <tr><th>한양대</th><td class="c">가·나·다</td><td>수능 90 ＋ 학생부 10</td>
+        <td class="c n">30~40</td><td class="c n">30~40</td><td class="c n">10</td>
+        <td class="c n" colspan="2">15~25</td><td class="c">표점＋변표</td></tr>
+      <tr><th>중앙대</th><td class="c">가·나·다</td><td>수능89＋출결11<br>수능67＋서류33</td>
+        <td class="c n">25~30</td><td class="c n">35~40</td><td class="c n">10</td>
+        <td class="c n" colspan="2">15~20</td><td class="c">표점 / 등급</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 77쪽. 숫자는 대학이 발표한 <b>2028학년도 전형계획</b> 기준이며,
+    확정 모집요강에서 달라질 수 있습니다.</p>
+
+  <div class="box">
+    <span class="box__k">한눈에 읽는 법</span>
+    <p style="margin-bottom:0"><b>수학이 강하면 연세대(300)·고려대(240)·서강대(1.4배).</b>
+      서울대도 수학 120으로 국어 100보다 높습니다.
+      <b>과학이 강하면 서울대(통과 50 vs 통사 30)와 연세대(통과 200 vs 통사 100).</b>
+      2028학년도부터 탐구가 통합사회·통합과학으로 바뀌면서
+      <span class="hl">자연계 지망생도 통합사회를 버릴 수 없게 되었습니다.</span></p>
+  </div>
+</section>
+
+<section class="slide" data-grp="6장 · 교과와 정시" data-title="정시 영어 반영">
+  <div class="head">
+    <div class="eyebrow">6장 · 교과와 정시 <span>— 영어</span></div>
+    <div class="stamp">자료 ①<em>80·81쪽</em></div>
+  </div>
+  <h2 class="t">영어 한 등급이 실제로 몇 점인가</h2>
+  <p class="lead">영어는 절대평가라 대학마다 반영 방식이 전혀 다릅니다.
+    자료 ① 81쪽(2028학년도)과 80쪽(2027학년도)을 비교하면
+    <b>대학들이 영어 비중을 계속 줄이고 있는 흐름</b>이 보입니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>대학</th><th>방식</th><th class="c">1등급</th><th class="c">2등급</th>
+      <th class="c">3등급</th><th class="c">4등급</th></tr></thead>
+    <tbody>
+      <tr><th>서울대</th><td>총점에서 감점</td><td class="c">0</td><td class="c">-0.5</td>
+        <td class="c">-2.0</td><td class="c">-4.0</td></tr>
+      <tr><th>연세대</th><td>1개 영역으로 반영</td><td class="c">100</td><td class="c up">95</td>
+        <td class="c">87.5</td><td class="c">75</td></tr>
+      <tr><th>고려대</th><td>총점에서 감점</td><td class="c">0</td><td class="c">-1</td>
+        <td class="c">-3</td><td class="c">-6</td></tr>
+      <tr><th>서강대</th><td>총점에 가산</td><td class="c">50</td><td class="c">49.5</td>
+        <td class="c">48.5</td><td class="c">47</td></tr>
+      <tr><th>이화여대</th><td>1개 영역으로 반영</td><td class="c">100</td><td class="c">96</td>
+        <td class="c">88</td><td class="c">76</td></tr>
+      <tr><th>경희대</th><td>총점에서 감점</td><td class="c">0</td><td class="c">0</td>
+        <td class="c">-2</td><td class="c">-4</td></tr>
+      <tr><th>성균관대·중앙대</th><td colspan="5">등급별 변환점수 사용</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 81쪽(2028학년도 기준).</p>
+
+  <div class="box box--red">
+    <span class="box__k">2027 → 2028 변화</span>
+    <p style="margin-bottom:0"><b>서강대</b>가 영어 가산점을 100점 만점 체계에서
+      <b>50점 만점 체계로 절반 줄였습니다.</b>
+      <b>중앙대</b>는 총점 가산에서 등급별 변환점수로 방식을 바꿨습니다.
+      영어의 비중은 전반적으로 계속 낮아지는 방향입니다.</p>
+  </div>
+
+  <div class="box box--ok">
+    <span class="box__k">실전 판단</span>
+    <p style="margin-bottom:0"><b>연세대에서만 영어 2등급이 5점 손실로 크게 작용합니다.</b>
+      서울대·고려대·경희대에서는 2등급과 1등급 차이가 0.5~1점 수준으로 미미합니다.
+      영어에 과도한 시간을 쓰기보다 <span class="hl">1~2등급 안정권을 확보한 뒤
+      수학·과학에 집중</span>하는 것이 대부분의 경우 유리합니다.</p>
+  </div>
+</section>
+
+<!-- ══════════ 7장 · 과목 선택 ══════════ -->
+
+<section class="slide" data-grp="7장 · 과목 선택" data-title="권장 이수과목">
+  <div class="head">
+    <div class="eyebrow">7장 · 과목 선택 <span>— 권장 이수과목</span></div>
+    <div class="stamp">자료 ①<em>18~26쪽</em></div>
+  </div>
+  <h2 class="t">지금 가장 급한 일 — 3학년 과목 선택</h2>
+  <p class="lead">2022 개정 교육과정이 적용되면서 대학들이 <b>모집단위별 권장 이수과목</b>을
+    발표했습니다. 자료 ① 18~26쪽, 자료 ② 30~41쪽에 대학별 표가 실려 있습니다.
+    아이가 2학년이면 3학년 시간표를 짤 시기이므로 <span class="red">지금 확인해야 합니다.</span></p>
+
+  <h3>서울대 (자료 ① 18·20쪽, 자료 ② 31쪽)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>계열</th><th>수학</th><th>과학 일반선택</th><th>과학 진로선택</th></tr></thead>
+    <tbody>
+      <tr><th>자연과학·공과·농생명·사범·<br>생활과학·첨단융합</th>
+        <td><b>기하, 미적분Ⅱ</b></td>
+        <td>물리학·화학·생명과학·지구과학 중 학과별 지정</td>
+        <td class="up"><b>3과목 이상</b></td></tr>
+      <tr><th>의예·치의학·간호</th>
+        <td>기하 <b>또는</b> 미적분Ⅱ</td>
+        <td>화학 또는 생명과학</td>
+        <td class="up"><b>세포와 물질대사 ＋ 생물의 유전<br>포함 3과목 이상</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 20쪽 「2028 서울대 권장과목」. 의예는 진로선택 과목이 명시되어 있습니다.</p>
+
+  <h3>고려대 (자료 ① 24쪽, 자료 ② 33쪽)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>핵심 권장</th><th>해당 모집단위</th></tr></thead>
+    <tbody>
+      <tr><th>기하</th><td>수학과·화공생명·전기전자·수학교육·컴퓨터·데이터·인공지능·사이버국방·스마트보안</td></tr>
+      <tr><th>역학과 에너지 / 전자기와 양자</th><td>물리학·기계·반도체·차세대통신</td></tr>
+      <tr><th>물질과 에너지 / 화학반응의 세계</th><td>화학</td></tr>
+      <tr><th>지구시스템 / 행성우주과학</th><td>지구환경</td></tr>
+      <tr><th class="red">택2 조합</th>
+        <td><b>생명과학·생명공학·식품공학·환경생태·의과대학·간호·바이오의공학</b> →
+          물질과 에너지 / 화학반응의 세계 / 세포와 물질대사 / 생물의 유전 중 2과목</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>서강대는 지정하지 않습니다</h3>
+  <div class="box box--plain">
+    <p style="margin-bottom:0">서강대는 2025년 8월 29일자로
+      <b>「모집단위별 권장 이수과목을 지정하지 않습니다」</b>라는 공식 안내문을 냈습니다
+      (자료 ① 25쪽, 자료 ② 34·110쪽에 원문 수록).
+      요지는 <span class="hl">단순히 목표 달성을 위해 과목을 고르는 것보다,
+      각 과목에서 본인의 성장에 어떻게 도움이 되는지 고민하는 태도</span>를 본다는 것입니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="7장 · 과목 선택" data-title="과목 선택 실무">
+  <div class="head">
+    <div class="eyebrow">7장 · 과목 선택 <span>— 실무</span></div>
+    <div class="stamp">자료 ①<em>26·27쪽</em></div>
+  </div>
+  <h2 class="t">과목 선택, 이렇게 결정하세요</h2>
+
+  <div class="box box--red">
+    <span class="box__k">원칙</span>
+    <p style="margin-bottom:0"><b>지망 학과의 권장과목이 우선입니다.</b>
+      등급이 잘 나올 것 같은 쉬운 과목을 고르는 것은 이제 손해입니다.
+      학종에서는 "어려운 과목을 피했는가"를 직접 평가하고(자료 ② 94~95쪽),
+      정시에서도 서울대는 과목 이수 내용을 봅니다.</p>
+  </div>
+
+  <h3>의약계열을 목표로 한다면 최소한 이것들</h3>
+  <ul class="tick">
+    <li><b>수학</b> — 기하 또는 미적분Ⅱ (서울대 의예는 둘 중 하나, 다른 자연계열은 둘 다 권장)</li>
+    <li><b>과학 일반선택</b> — 화학, 생명과학</li>
+    <li><b>과학 진로선택</b> — <span class="red">세포와 물질대사, 생물의 유전</span>을 포함해 3과목 이상
+      (서울대 의예 기준)</li>
+    <li><b>고려대 의과대학</b> — 물질과 에너지 / 화학반응의 세계 / 세포와 물질대사 / 생물의 유전 중 2과목</li>
+  </ul>
+
+  <div class="box">
+    <span class="box__k">주의</span>
+    <p style="margin-bottom:0">수능에서는 미적분Ⅱ와 기하가 출제되지 않습니다.
+      그런데 <b>대학은 이 과목들을 이수하라고 권장합니다.</b> 모순처럼 보이지만
+      학교 수업에서 듣는 것과 수능에 나오는 것은 별개입니다.
+      게다가 연세대·경희대 논술에는 출제됩니다(5장 참고).
+      <span class="hl">"수능에 안 나오니 안 듣겠다"는 선택은 위험합니다.</span></p>
+  </div>
+
+  <h3>확인해야 할 것</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="c">순서</th><th>확인 사항</th><th>어디서</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>지망 학과 3~5개를 추린다</td><td>자료 ② 20쪽 학과 정보</td></tr>
+      <tr><td class="c">2</td><td>그 학과들의 권장 이수과목을 모은다</td><td>자료 ① 18~26쪽</td></tr>
+      <tr><td class="c">3</td><td>학교에서 개설되는 과목과 대조한다</td><td>학교 교육과정 편제표</td></tr>
+      <tr><td class="c">4</td><td>개설되지 않는 과목의 대안을 담임과 상의한다</td>
+        <td>공동교육과정·온라인학교</td></tr>
+      <tr><td class="c">5</td><td>학기별로 균형 있게 배치한다</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 27쪽에 <b>「모집단위별 반영과목 및 권장과목 발표 대학」</b> 목록이 있습니다.
+    2028학년도 기준으로 어느 대학이 발표했는지 확인할 수 있습니다.</p>
+</section>
+
+<!-- ══════════ 8장 · 의약계열 ══════════ -->
+
+<section class="slide" data-grp="8장 · 의약계열" data-title="의대의 문은 얼마나 큰가">
+  <div class="head">
+    <div class="eyebrow">8장 · 의약계열 <span>— 정원의 구조</span></div>
+    <div class="stamp">자료 ①<em>83쪽</em></div>
+  </div>
+  <h2 class="t">의대 정원 3,627명 — 그런데 우리 몫은?</h2>
+  <p class="lead">자료 ① 83쪽에 2028학년도 의예과 전국 모집인원이 대학별로 전부 나와 있습니다.
+    이 자료에서 가장 중요한 한 장입니다.</p>
+
+  <div class="figs">
+    <div class="fig"><div class="fig__n">3,627</div>
+      <div class="fig__l">2028 의예과 총 정원<br>(2027년 3,500명)</div></div>
+    <div class="fig"><div class="fig__n blu">2,633</div>
+      <div class="fig__l">수시 모집<br>전체의 72.6%</div></div>
+    <div class="fig"><div class="fig__n blu">983</div>
+      <div class="fig__l">정시 모집<br>전체의 27.1%</div></div>
+    <div class="fig"><div class="fig__n red">1,847</div>
+      <div class="fig__l">수도권 학생이<br>지원 가능한 인원</div></div>
+  </div>
+
+  <h3>수시 2,633명의 내역</h3>
+  <div class="tw"><table>
+    <thead><tr><th>구분</th><th class="c">인원</th><th>수도권 학생 지원</th></tr></thead>
+    <tbody>
+      <tr><th>교과</th><td class="c n">357</td><td class="c">가능</td></tr>
+      <tr><th>학생부종합</th><td class="c n">656</td><td class="c">가능</td></tr>
+      <tr><th>논술</th><td class="c n">109</td><td class="c">가능</td></tr>
+      <tr><th class="red">지역인재 교과</th><td class="c n">608</td><td class="c red">불가</td></tr>
+      <tr><th class="red">지역인재 종합</th><td class="c n">332</td><td class="c red">불가</td></tr>
+      <tr><th class="red">지역의사</th><td class="c n">571</td><td class="c red">불가</td></tr>
+      <tr><th>합계</th><td class="c n">2,633</td>
+        <td class="c"><b>1,122명만 가능</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 83쪽. 정시 983명 중에서도 지역인재 219명과 지역의사 39명은 제외되므로
+    <b>정시는 725명</b>이 됩니다.</p>
+
+  <div class="box box--red">
+    <span class="box__k">가장 중요한 사실</span>
+    <p style="margin-bottom:0">의대 정원이 늘었다는 뉴스는 사실이지만,
+      <b>늘어난 몫의 상당 부분이 지역인재와 지역의사 전형으로 갔습니다.</b>
+      수시 2,633명 중 <span class="hl">1,511명(57%)이 지역 제한 전형</span>입니다.
+      수도권 고등학교 학생 입장에서 실제로 문이 열려 있는 것은 3,627명 중 약 1,847명,
+      절반 정도입니다.</p>
+  </div>
+
+  <h3>수도권 주요 의대 모집인원 (2028학년도)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>대학</th><th class="c">정원</th><th class="c">교과</th><th class="c">종합</th>
+      <th class="c">논술</th><th class="c">정시</th></tr></thead>
+    <tbody>
+      <tr><th>서울대</th><td class="c n">135</td><td class="c n">43</td><td class="c n">62</td>
+        <td class="c">—</td><td class="c n">30</td></tr>
+      <tr><th>연세대</th><td class="c n">110</td><td class="c n">18</td><td class="c n">58</td>
+        <td class="c">—</td><td class="c n">34</td></tr>
+      <tr><th>고려대</th><td class="c n">106</td><td class="c n">20</td><td class="c n">47</td>
+        <td class="c">—</td><td class="c n">39</td></tr>
+      <tr><th>성균관대</th><td class="c n">44</td><td class="c">—</td><td class="c n">20</td>
+        <td class="c n">5</td><td class="c n">15</td></tr>
+      <tr><th>가톨릭대</th><td class="c n">93</td><td class="c">—</td><td class="c n">37</td>
+        <td class="c n">21</td><td class="c n">35</td></tr>
+      <tr><th>울산대</th><td class="c n">45</td><td class="c">—</td><td class="c n">10</td>
+        <td class="c">—</td><td class="c n">6</td></tr>
+      <tr><th>한양대</th><td class="c n">110</td><td class="c">—</td><td class="c n">56</td>
+        <td class="c n">10</td><td class="c n">44</td></tr>
+      <tr><th>경희대</th><td class="c n">110</td><td class="c n">11</td><td class="c n">25</td>
+        <td class="c n">19</td><td class="c n">55</td></tr>
+      <tr><th>중앙대</th><td class="c n">86</td><td class="c">—</td><td class="c n">32</td>
+        <td class="c n">17</td><td class="c n">37</td></tr>
+      <tr><th>이화여대</th><td class="c n">76</td><td class="c">—</td><td class="c n">18</td>
+        <td class="c n">5</td><td class="c n">53</td></tr>
+      <tr><th>아주대</th><td class="c n">47</td><td class="c">—</td><td class="c n">20</td>
+        <td class="c n">10</td><td class="c n">10</td></tr>
+      <tr><th>인하대</th><td class="c n">56</td><td class="c">—</td><td class="c n">25</td>
+        <td class="c n">8</td><td class="c n">16</td></tr>
+      <tr><th>가천대</th><td class="c n">49</td><td class="c n">4</td><td class="c n">16</td>
+        <td class="c n">6</td><td class="c n">14</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ① 83쪽. 서울대의 '교과 43명'은 지역균형전형으로,
+    실제로는 학생부종합 방식으로 평가합니다. 표에서는 학교 추천 성격 때문에 교과 칸에 넣은 것입니다.</p>
+</section>
+
+<section class="slide" data-grp="8장 · 의약계열" data-title="의대 학종 내신 컷">
+  <div class="head">
+    <div class="eyebrow">8장 · 의약계열 <span>— 학생부종합 입시결과</span></div>
+    <div class="stamp">자료 ②<em>146쪽</em></div>
+  </div>
+  <h2 class="t">의대 학종 내신 컷의 진짜 모습</h2>
+  <p class="lead">"의대는 1.0 내신"이라는 말이 흔하지만,
+    자료 ② 146쪽 실제 입시결과를 보면 <b>전형에 따라 폭이 대단히 넓습니다.</b>
+    이 표가 아이의 전형 선택을 정하는 근거가 됩니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>대학 · 전형</th><th class="c">2024 (50%컷)</th><th class="c">2024 (70%컷)</th>
+      <th class="c">2025 (50%컷)</th><th class="c">2025 (70%컷)</th></tr></thead>
+    <tbody>
+      <tr><th>연세대</th><td class="c">1.12</td><td class="c">1.18</td>
+        <td class="c">1.04</td><td class="c">1.09</td></tr>
+      <tr><th>고려대 학교추천</th><td class="c">1.06</td><td class="c">1.08</td>
+        <td class="c">1.05</td><td class="c">1.07</td></tr>
+      <tr><th>고려대 학업우수</th><td class="c">1.15</td><td class="c">1.22</td>
+        <td class="c">1.21</td><td class="c">1.27</td></tr>
+      <tr><th class="red">고려대 계열적합</th><td class="c up">1.78</td><td class="c up">1.92</td>
+        <td class="c up">1.66</td><td class="c up">1.69</td></tr>
+      <tr><th>성균관대</th><td class="c">1.16</td><td class="c">1.21</td>
+        <td class="c">1.27</td><td class="c">1.56</td></tr>
+      <tr><th>울산대</th><td class="c">1.08</td><td class="c">1.11</td>
+        <td class="c">1.13</td><td class="c">—</td></tr>
+      <tr><th>중앙대 융합형</th><td class="c">1.22</td><td class="c">1.37</td>
+        <td class="c">1.10</td><td class="c">1.24</td></tr>
+      <tr><th class="red">중앙대 탐구형</th><td class="c up">1.74</td><td class="c up">1.98</td>
+        <td class="c up">1.78</td><td class="c up">2.01</td></tr>
+      <tr><th>한양대</th><td class="c">1.32</td><td class="c">1.41</td>
+        <td class="c">1.31</td><td class="c">1.51</td></tr>
+      <tr><th>이화여대</th><td class="c">1.10</td><td class="c">1.13</td>
+        <td class="c">1.08</td><td class="c">1.09</td></tr>
+      <tr><th>아주대</th><td class="c">1.53</td><td class="c">2.02</td>
+        <td class="c">1.24</td><td class="c">1.34</td></tr>
+      <tr><th>인하대</th><td class="c">1.05</td><td class="c">1.08</td>
+        <td class="c">1.13</td><td class="c">1.41</td></tr>
+      <tr><th>가천대</th><td class="c">—</td><td class="c">1.90</td>
+        <td class="c">2.16</td><td class="c">2.87 <small>(90%)</small></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ② 146쪽. 50%컷은 합격자 중간, 70%컷은 하위권에 가까운 성적입니다.
+    <b>9등급제 기준</b>이므로 5등급제인 아이 학년에는 그대로 적용되지 않습니다.
+    전형 간 상대적 차이를 읽는 용도로 보세요.</p>
+
+  <div class="box box--ok">
+    <span class="box__k">이 표에서 읽어야 할 것</span>
+    <p><b>같은 대학 안에서도 전형에 따라 내신 컷이 0.6~0.9등급까지 벌어집니다.</b>
+      고려대 계열적합형(1.66)과 학교추천(1.05), 중앙대 탐구형(1.78)과 융합형(1.10)의 차이가
+      그것입니다.</p>
+    <p style="margin-bottom:0">이 차이가 나는 이유는 <span class="hl">계열적합·탐구형 계열의 전형이
+      내신 숫자보다 교육과정 이수와 탐구 활동의 깊이를 보기 때문</span>입니다.
+      아주대에서 최저 3.00, 가천대에서 2.87로 합격한 사례가 있는 것도 같은 이유입니다.
+      <b>외대부고 학생이 겨냥할 지점이 바로 여기입니다.</b></p>
+  </div>
+</section>
+
+<section class="slide" data-grp="8장 · 의약계열" data-title="의대 교과전형과 수능최저">
+  <div class="head">
+    <div class="eyebrow">8장 · 의약계열 <span>— 교과전형</span></div>
+    <div class="stamp">자료 ②<em>148쪽</em></div>
+  </div>
+  <h2 class="t">의대 교과전형 — 수능최저가 가장 높은 곳</h2>
+  <p class="lead">자료 ② 148쪽에 의예과 교과전형의 수능최저와 입시결과가
+    3년치 나란히 정리되어 있습니다. 교과전형은 우리 아이와 거리가 있지만,
+    <b>이 전형의 수능최저가 곧 의대가 요구하는 수능 수준</b>이라 참고 가치가 큽니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>수능최저 수준</th><th>대학</th><th class="c">2025 입시결과</th></tr></thead>
+    <tbody>
+      <tr><th class="red">1등급 3개</th><td>가천대(과탐절사) · 인하대</td>
+        <td class="c">가천 90%컷 1.08 / 인하 70%컷 1.13</td></tr>
+      <tr><th>4개 합 5</th><td>가톨릭대(과탐절사)</td><td class="c">70%컷 1.00</td></tr>
+      <tr><th>4개 합 6</th><td>순천향대 · 연세대 미래(추천형)</td><td class="c">최저 1.08 / 1.30</td></tr>
+      <tr><th>3개 합 4</th><td>가천·건양·대구가톨릭·경희대 · 강원대</td><td class="c">1.10 ~ 1.38</td></tr>
+      <tr><th>4개 합 5(1)</th><td>영남대 · 을지대 · 인제대 · 전북대</td><td class="c">1.35 ~ 1.55</td></tr>
+      <tr><th>수학 포함 3개 합 4</th><td>고신대 · 충남대 · 충북대 · 경상대</td><td class="c">1.15 ~ 1.58</td></tr>
+      <tr><th>국·수·과 합 4</th><td>동국대(WISE)</td><td class="c">70%컷 1.40</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ② 148쪽. 괄호 안의 (1)은 한국사 등급 조건, (절사)는 탐구 평균 소수점 버림입니다.
+    입시결과는 <b>9등급제 기준</b>입니다.</p>
+
+  <div class="box">
+    <span class="box__k">여기서 얻을 것</span>
+    <p style="margin-bottom:0">의대를 목표로 한다면 <b>수능에서 최소한 3개 영역 1등급, 나머지도 2등급 이내</b>가
+      현실적인 기준선입니다. 이는 교과전형뿐 아니라 학종의 수능최저,
+      논술의 수능최저에도 거의 그대로 적용됩니다.
+      <span class="hl">수시를 준비해도 수능 공부는 끝까지 갑니다.</span></p>
+  </div>
+
+  <div class="box box--plain">
+    <span class="box__k">2028학년도에 주의할 점</span>
+    <p style="margin-bottom:0">2028학년도부터 탐구가 통합사회·통합과학으로 바뀌므로
+      "과탐 절사" 같은 표현이 달라집니다.
+      <b>2028학년도 확정 기준은 각 대학 모집요강에서 반드시 다시 확인하셔야 합니다.</b>
+      위 표는 흐름과 난도를 가늠하는 용도입니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="8장 · 의약계열" data-title="의약 논술">
+  <div class="head">
+    <div class="eyebrow">8장 · 의약계열 <span>— 논술</span></div>
+    <div class="stamp">자료 ①<em>90·93쪽</em></div>
+  </div>
+  <h2 class="t">의약계열 논술 — 좁지만 열려 있는 문</h2>
+  <p class="lead">2028학년도 의예과 논술은 전국을 통틀어 <b>109명</b>입니다.
+    극도로 좁지만, 내신을 거의 보지 않기 때문에
+    <span class="hl">자사고 학생에게는 오히려 공정한 경기장</span>이기도 합니다.</p>
+
+  <h3>경쟁률의 실체</h3>
+  <p>자료 ① 90쪽과 자료 ② 140쪽에 의예 논술 경쟁률이 대학별로 나와 있습니다.
+    명목 경쟁률은 대학별로 <b>100대 1에서 400대 1</b> 사이입니다.
+    성균관대 의예는 400대 1을 넘긴 해도 있었습니다.</p>
+  <div class="box box--ok">
+    <p style="margin-bottom:0">다만 2장에서 본 것처럼 <b>결시율과 수능최저 충족률을 반영하면
+      실질 경쟁률은 이보다 훨씬 낮아집니다.</b>
+      의약계열은 수능최저가 특히 높아서 충족률이 낮고,
+      그만큼 <span class="hl">수능최저를 맞춘 학생끼리의 경쟁</span>이 됩니다.</p>
+  </div>
+
+  <h3>2028학년도 의약계열 논술 수능최저 (자료 ① 93쪽)</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="c">1등급 3개</th><th class="c">1등급 2개</th><th class="c">3개 영역 4등급</th></tr></thead>
+    <tbody><tr>
+      <td class="c">가천대 의예 (국수영과)<br>인하대 의예 (절사)</td>
+      <td class="c">가천대 한의예 (국수영과)</td>
+      <td class="c">가톨릭대 의예 (국수영과)<br><b>한양대 의예</b><br>
+        경희대 (의·치·한·약)(1)<br>경북대 의·치 (수학 포함)<br>
+        숙명여대 약학(1) 수학 포함<br>동국대 약학<br>건국대 수의예</td>
+    </tr></tbody>
+  </table></div>
+  <div class="tw"><table>
+    <thead><tr><th class="c">국＋수＋영＋과 = 5등급</th><th class="c">국＋수＋영＋과 = 6등급</th>
+      <th class="c">3개 영역 5등급</th></tr></thead>
+    <tbody><tr>
+      <td class="c">성균관대 의예<br>이화여대 의예(1)</td>
+      <td class="c">아주대 의예<br>이화여대 약학(1)</td>
+      <td class="c">연세대 약학<br>성균관대 약학<br>가천대 약학<br>삼육대 약학<br>
+        덕성여대 약학 (수학 포함)<br>아주대 약학<br>가톨릭대 약학<br>
+        고려대 세종 약학<br>경북대 수의예</td>
+    </tr></tbody>
+  </table></div>
+  <p class="cap">자료 ① 93쪽. 중앙대는 「모두의 논술」로 의학·약학을 뽑으며
+    국·수·영·사·과 5과목 중에서 계산합니다.</p>
+
+  <div class="box box--red">
+    <span class="box__k">전략적으로 읽으면</span>
+    <p style="margin-bottom:0"><b>한양대 의예 논술(10명)은 「3개 영역 4등급」</b>으로
+      의대 논술 중에서는 수능최저가 상대적으로 낮습니다.
+      반면 <b>가천대·인하대는 1등급 3개</b>로 가장 높습니다.
+      약학은 대체로 「3개 영역 5등급」 수준이라 의예보다 문턱이 낮습니다.
+      아이의 수능 실력 수준에 따라 지원 가능한 조합이 달라집니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="8장 · 의약계열" data-title="치·한·약·수 개괄">
+  <div class="head">
+    <div class="eyebrow">8장 · 의약계열 <span>— 의예 외 계열</span></div>
+    <div class="stamp">자료 ②<em>136·137·140쪽</em></div>
+  </div>
+  <h2 class="t">치의예 · 한의예 · 약학 · 수의예</h2>
+  <p class="lead">의예과만 보고 계셨다면 시야를 넓혀 두실 필요가 있습니다.
+    자료 ②에는 약학(136~137쪽), 치의예·한의예 논술(140쪽) 자료가 따로 실려 있습니다.</p>
+
+  <h3>약학과 — 의예 다음으로 큰 문</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th class="c">정원</th><th class="c">수시</th><th class="c">정시</th></tr></thead>
+    <tbody>
+      <tr><th>2027학년도 약학</th><td class="c n">1,764</td><td class="c n">1,101</td>
+        <td class="c n">663</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ② 137쪽. 수시 내에 교과 232 · 종합 342 · 논술 111 · 지역인재 315명이 있습니다.
+    2028학년도 수치는 자료 ① 85쪽을 참고하세요.</p>
+  <p><b>수도권 약학과가 많다는 것이 강점입니다.</b> 중앙대·성균관대·연세대·이화여대·
+    숙명여대·동국대·덕성여대·삼육대 등 서울에만 여러 곳이 있고,
+    논술 수능최저도 「3개 영역 5등급」 수준으로 의예보다 낮습니다.</p>
+
+  <h3>치의예 · 한의예</h3>
+  <ul class="tick">
+    <li><b>치의예</b> — 서울대·연세대·경희대·경북대·조선대·단국대·강릉원주대 등.
+      논술은 연세대·경희대·단국대 정도로 매우 적습니다</li>
+    <li><b>한의예</b> — 경희대가 대표. 가천대 한의예 논술은 수능최저가
+      <b>1등급 2개(국수영과)</b>로 상당히 높습니다</li>
+  </ul>
+
+  <h3>수의예 — 놓치기 쉬운 선택지</h3>
+  <p>자료 ② 20쪽에 <b>「수의예 = 서울대 ＋ 건국대 ＋ 지방국립대」</b>라고 정리되어 있습니다.
+    수도권에는 서울대와 건국대뿐입니다.
+    <b>건국대 수의예 논술</b>은 특이하게 <span class="red">수학＋국어</span> 유형이고
+    수능최저는 3개 영역 4등급입니다(자료 ① 93·94쪽).</p>
+
+  <div class="box">
+    <span class="box__k">지망 범위를 정할 때</span>
+    <p style="margin-bottom:0">의예 하나만 놓고 6장의 수시 카드를 다 쓰면 위험합니다.
+      <b>의예 · 치의예 · 약학 · 수의예를 함께 놓고</b> 전형별로 조합하는 것이
+      실제 합격 확률을 높입니다. 특히 약학은 수도권 선택지가 많고
+      수능최저가 상대적으로 낮아 안전판 역할을 합니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="8장 · 의약계열" data-title="지역인재 — 닫힌 문">
+  <div class="head">
+    <div class="eyebrow">8장 · 의약계열 <span>— 지역인재</span></div>
+    <div class="stamp">자료 ②<em>134·135쪽</em></div>
+  </div>
+  <h2 class="t">지역인재 — 우리에게는 닫혀 있는 문</h2>
+  <p class="lead">의대 입시를 이해할 때 반드시 알아야 하는 제도입니다.
+    자료 ② 134~135쪽에 지역인재 의예 선발 인원이 대학별·연도별로 정리되어 있습니다.</p>
+
+  <h3>지역인재란</h3>
+  <p><b>해당 권역의 중·고등학교를 졸업한 학생만</b> 지원할 수 있는 전형입니다.
+    지방 의대의 의무 선발 비율이 법으로 정해져 있어
+    <span class="red">지방 의대 정원의 상당 부분이 이쪽으로 배정</span>됩니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th></th><th class="c">2023</th><th class="c">2024</th>
+      <th class="c">2025</th><th class="c">2026</th></tr></thead>
+    <tbody>
+      <tr><th>지역인재 의예 선발 (전국)</th><td class="c n">938</td><td class="c n">945</td>
+        <td class="c n">937</td><td class="c n up">1,146</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">자료 ② 134쪽. 의대 증원과 함께 지역인재 몫이 크게 늘었습니다.
+    2028학년도 기준으로는 <b>지역인재 940명 ＋ 지역의사 571명</b>이 됩니다(자료 ① 83쪽).</p>
+
+  <div class="box box--red">
+    <span class="box__k">학부모가 오해하기 쉬운 지점</span>
+    <p style="margin-bottom:0">"의대 정원이 3,000명대로 늘었으니 예전보다 들어가기 쉬워졌다"는 계산은
+      수도권 학생에게는 성립하지 않습니다.
+      <b>증원분의 큰 몫이 지역 제한 전형으로 갔기 때문에,
+      수도권 학생이 지원할 수 있는 자리는 생각보다 크게 늘지 않았습니다.</b>
+      대신 지방 학생들이 지역인재로 빠지면서
+      <span class="hl">수도권 의대의 일반 전형 경쟁 구도는 다소 완화</span>되는 면이 있습니다.</p>
+  </div>
+
+  <div class="box box--plain">
+    <span class="box__k">참고</span>
+    <p style="margin-bottom:0"><b>지역의사 전형</b>은 졸업 후 해당 지역에서
+      일정 기간 근무하는 조건이 붙는 전형입니다. 지역인재와는 또 다른 제도이며,
+      자료 ① 83쪽 표에 별도 칸으로 나와 있습니다.</p>
+  </div>
+</section>
+
+<!-- ══════════ 9장 · 실행 ══════════ -->
+
+<section class="slide" data-grp="9장 · 실행" data-title="학년별 로드맵">
+  <div class="head">
+    <div class="eyebrow">9장 · 실행 <span>— 로드맵</span></div>
+    <div class="stamp">자료 ②<em>4·5쪽</em></div>
+  </div>
+  <h2 class="t">지금부터 원서까지 — 시기별로 할 일</h2>
+  <p class="lead">자료 ② 4~5쪽에 고3 1년 일정표가 있습니다.
+    여기에 2학년 시점에서 해야 할 일을 앞에 붙여 정리했습니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th class="c">시기</th><th>해야 할 일</th><th class="c">중요도</th></tr></thead>
+    <tbody>
+      <tr><th>2학년<br>2학기</th>
+        <td><b>3학년 과목 선택 확정.</b> 지망 학과 권장 이수과목 대조 (7장)<br>
+          진로 방향을 3~5개 학과로 좁히기<br>
+          세특에 남길 탐구 주제를 과목별로 정하기</td>
+        <td class="c red">최우선</td></tr>
+      <tr><th>2학년<br>겨울방학</th>
+        <td>수능 통합사회·통합과학 대비 시작 (새 체제라 기출이 없음)<br>
+          수학 대수·미적분Ⅰ·확률과통계 마무리<br>
+          논술 지원 여부 결정 → 지원한다면 미적분Ⅱ·기하 병행 여부 판단</td>
+        <td class="c red">높음</td></tr>
+      <tr><th>3학년<br>1학기</th>
+        <td><b>내신 마지막 학기.</b> 3학년 1학기까지가 수시 반영 범위<br>
+          3월·5월 학력평가로 수능최저 가능선 파악<br>
+          학생부 마감 전 세특 내용 점검</td>
+        <td class="c red">최우선</td></tr>
+      <tr><th>3학년<br>6월</th>
+        <td>6월 모의평가 — 실제 수능 난이도의 첫 기준점<br>
+          이 결과로 <b>수시 6장의 구성</b>을 잡음</td>
+        <td class="c">높음</td></tr>
+      <tr><th>3학년<br>7~8월</th>
+        <td>수시 원서 전략 확정. 학종·논술·교과 조합<br>
+          자기소개서는 폐지되었으므로 <b>학생부 그 자체가 서류</b></td>
+        <td class="c">높음</td></tr>
+      <tr><th>3학년<br>9월</th>
+        <td><b>수시 원서 접수 (6장).</b> 9월 모의평가 결과 반영<br>
+          이후 논술·면접 일정 확인</td>
+        <td class="c red">확정</td></tr>
+      <tr><th>3학년<br>11월</th>
+        <td><b>수능.</b> 이후 수능최저 충족 여부에 따라 수시 결과가 갈림<br>
+          대학별 논술·면접 고사 진행</td>
+        <td class="c red">확정</td></tr>
+      <tr><th>3학년<br>12~1월</th>
+        <td>수시 발표 → <b>정시 원서 접수 (가·나·다군 3장)</b><br>
+          정시에도 학생부가 들어가므로 교과 성적 확인</td>
+        <td class="c">확정</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box box--red">
+    <span class="box__k">기억할 두 가지 숫자</span>
+    <p style="margin-bottom:0"><b>수시는 6장, 정시는 3장(가·나·다군 각 1장).</b>
+      이 카드를 어떻게 배분하느냐가 결국 입시 전략의 전부입니다.
+      학종·논술·교과에 어떻게 나눌지는 6월 모의평가 이후에 결정하는 것이 보통입니다.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="9장 · 실행" data-title="오해 바로잡기">
+  <div class="head">
+    <div class="eyebrow">9장 · 실행 <span>— Q&amp;A</span></div>
+    <div class="stamp">종합<em>Q&amp;A</em></div>
+  </div>
+  <h2 class="t">학부모가 자주 하는 오해</h2>
+
+  <div class="qa">
+    <p class="qa__q">정시로 갈 거니까 내신은 버려도 되지 않나요?</p>
+    <p class="qa__a">아닙니다. 2028학년도 서울대 정시는 <b>학생부 40%</b>,
+      연세대·한양대·경희대는 10%, 고려대·서강대는 20%를 반영합니다.
+      상위권 대학에서 "수능만 보는 정시"는 사실상 사라졌습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="qa__q">자사고라 내신이 안 나오는데 방법이 없나요?</p>
+    <p class="qa__a">교과전형은 어렵지만 <b>학생부종합의 계열적합·탐구형 계열 전형</b>은
+      내신 컷이 0.6~0.9등급 낮습니다(자료 ② 146쪽).
+      논술은 내신을 거의 보지 않고, 정시도 열려 있습니다.
+      길이 좁아진 것이지 닫힌 것은 아닙니다.</p>
+  </div>
+  <div class="qa">
+    <p class="qa__q">의대 정원이 늘었으니 예전보다 쉬워졌나요?</p>
+    <p class="qa__a">수도권 학생에게는 크게 달라지지 않았습니다.
+      2028학년도 의예 수시 2,633명 중 <b>1,511명이 지역 제한 전형</b>입니다.
+      다만 지방 학생이 지역인재로 빠지면서 수도권 의대의 경쟁 구도가
+      다소 완화되는 효과는 있습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="qa__q">논술 경쟁률이 100대 1이 넘던데 의미가 있나요?</p>
+    <p class="qa__a">명목 경쟁률과 실질 경쟁률은 다릅니다.
+      2025학년도 고려대 논술은 명목 64.88대 1이었지만
+      결시율 57.2%, 수능최저 충족률 51.7%를 반영한 <b>실질 경쟁률은 9.13대 1</b>이었습니다
+      (자료 ② 119쪽).</p>
+  </div>
+  <div class="qa">
+    <p class="qa__q">수능에 안 나오는 미적분Ⅱ·기하를 왜 들어야 하나요?</p>
+    <p class="qa__a">두 가지 이유입니다. 첫째, <b>대학이 권장 이수과목으로 지정</b>했습니다
+      (서울대·고려대). 둘째, <b>연세대·경희대·동국대 논술 출제범위에 포함</b>됩니다
+      (자료 ① 94쪽). 수능에 없다고 안 들으면 두 갈래가 동시에 막힙니다.</p>
+  </div>
+  <div class="qa">
+    <p class="qa__q">봉사활동이나 동아리를 챙겨야 하나요?</p>
+    <p class="qa__a">개인 봉사활동, 자율동아리, 수상경력, 독서활동은
+      <b>대입에 반영되지 않습니다</b>(자료 ② 100쪽).
+      학교 정규 동아리와 창의적 체험활동(자율·진로)만 남습니다.
+      시간을 세특에 쓰는 것이 훨씬 낫습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="qa__q">이과인데 통합사회도 공부해야 하나요?</p>
+    <p class="qa__a">해야 합니다. 2028학년도부터 탐구는 <b>통합사회＋통합과학 두 과목</b>이며
+      문·이과 구분이 없습니다. 서울대는 통사 30 · 통과 50,
+      연세대는 통사 100 · 통과 200으로 반영합니다(자료 ① 77쪽).
+      비중이 과학보다 낮을 뿐 반드시 봅니다.</p>
+  </div>
+  <div class="qa">
+    <p class="qa__q">영어에 시간을 얼마나 써야 하나요?</p>
+    <p class="qa__a">1등급 안정권 확보가 목표이고 그 이상은 효율이 떨어집니다.
+      서울대·고려대·경희대는 1등급과 2등급 차이가 0.5~1점입니다.
+      다만 <b>수능최저는 대부분 등급으로 계산</b>하므로
+      1등급 하나를 영어로 확보해 두면 다른 과목이 편해집니다.</p>
+  </div>
+  <div class="qa">
+    <p class="qa__q">자기소개서는 어떻게 준비하나요?</p>
+    <p class="qa__a">자기소개서는 폐지되었습니다.
+      대학이 읽는 서류는 <b>학교생활기록부 하나뿐</b>입니다.
+      그래서 세특의 비중이 더 커졌습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="qa__q">이 자료의 숫자를 그대로 믿어도 되나요?</p>
+    <p class="qa__a">방향은 신뢰할 만하지만 <b>숫자는 반드시 확인이 필요합니다.</b>
+      2028학년도 확정 모집요강은 아직 나오지 않았고,
+      자료에는 손글씨 메모와 추정치가 섞여 있습니다. 마지막 장을 참고하세요.</p>
+  </div>
+</section>
+
+<section class="slide" data-grp="9장 · 실행" data-title="체크리스트">
+  <div class="head">
+    <div class="eyebrow">9장 · 실행 <span>— 체크리스트</span></div>
+    <div class="stamp">실행<em>점검</em></div>
+  </div>
+  <h2 class="t">이번 학기에 확인할 것</h2>
+  <p class="lead">인쇄해서 냉장고에 붙여 두셔도 좋습니다.</p>
+
+  <h3>과목 선택 (가장 급함)</h3>
+  <ul class="chk">
+    <li>지망 학과 3~5개를 아이와 함께 추렸는가</li>
+    <li>그 학과들의 권장 이수과목을 목록으로 만들었는가</li>
+    <li>학교 교육과정 편제표와 대조했는가</li>
+    <li>개설되지 않는 과목의 대안(공동교육과정 등)을 담임과 상의했는가</li>
+    <li>기하 또는 미적분Ⅱ 이수 여부를 정했는가</li>
+    <li>과학 진로선택 3과목 이상을 확보했는가 (서울대 기준)</li>
+  </ul>
+
+  <h3>학생부</h3>
+  <ul class="chk">
+    <li>이번 학기 과목별로 무엇을 탐구할지 아이가 정했는가</li>
+    <li>지난 학기 세특을 아이와 함께 읽어 봤는가</li>
+    <li>대입에 반영되지 않는 활동에 시간을 쓰고 있지는 않은가</li>
+    <li>출결에 문제가 없는가 (정시 반영 대학이 늘었음)</li>
+  </ul>
+
+  <h3>수능</h3>
+  <ul class="chk">
+    <li>통합사회·통합과학 대비 계획이 있는가 (기출이 없는 새 과목)</li>
+    <li>수학 대수·미적분Ⅰ·확률과통계 진도가 정상인가</li>
+    <li>목표 수능최저(예: 3개 영역 1등급)를 아이와 공유했는가</li>
+  </ul>
+
+  <h3>논술 (선택)</h3>
+  <ul class="chk">
+    <li>논술 지원 여부를 결정했는가</li>
+    <li>지원한다면 미적분Ⅱ·기하 병행 계획이 있는가</li>
+    <li>지원 대학의 논술 유형(수학만 / 수학＋과학 / 수학＋의학논술)을 확인했는가</li>
+  </ul>
+
+  <h3>정보 확인</h3>
+  <ul class="chk">
+    <li>지망 대학 입학처 홈페이지에서 2028학년도 전형계획을 직접 확인했는가</li>
+    <li>대입정보포털 어디가(adiga.kr)에서 입시결과를 확인했는가</li>
+    <li>학교 진학부와 한 번 이상 상담했는가</li>
+  </ul>
+</section>
+
+<section class="slide" data-grp="9장 · 실행" data-title="원자료 색인과 주의사항">
+  <div class="head">
+    <div class="eyebrow">9장 · 실행 <span>— 색인</span></div>
+    <div class="stamp">색인<em>index</em></div>
+  </div>
+  <h2 class="t">원자료 어디를 펴면 되나</h2>
+
+  <h3>자료 ① 주요사항 분석 (95쪽)</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="c">쪽</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>강사 요약 메모 (연세대 논술, 세특 참고 대학, 정시 점수 방식)</td></tr>
+      <tr><td class="c">3</td><td>교과전형 구조와 수능최저 유무</td></tr>
+      <tr><td class="c">5</td><td>논술전형 내신 반영 방식</td></tr>
+      <tr><td class="c">6~7</td><td><b>정시 학생부 반영 대학별 비교</b></td></tr>
+      <tr><td class="c">18~26</td><td><b>대학별 권장 이수과목</b> (서울대 20·21, 고려대 24, 서강대 25)</td></tr>
+      <tr><td class="c">28~30</td><td>선발인원 추이 (학생부중심 28 · 논술 29 · 정시 30)</td></tr>
+      <tr><td class="c">44</td><td>고려대 학교추천 70%컷 (2024~2026)</td></tr>
+      <tr><td class="c">47</td><td><b>2028 수시모집 전형 총괄표</b></td></tr>
+      <tr><td class="c">64~65</td><td>수능 국어·수학 1등급컷 / 영어 1등급 비율 / 서울대 정시 변화</td></tr>
+      <tr><td class="c">77</td><td><b>2028 정시 수능영역별 반영비율 (자연계열)</b></td></tr>
+      <tr><td class="c">81</td><td>2028 정시 영어 반영 방법</td></tr>
+      <tr><td class="c">83</td><td class="red"><b>2028 의예과 대학별 모집인원</b></td></tr>
+      <tr><td class="c">85</td><td>2028 약학과 대학별 모집인원</td></tr>
+      <tr><td class="c">90</td><td>의예·치의예·한의예·약학 논술 경쟁률</td></tr>
+      <tr><td class="c">93</td><td class="red"><b>2028 의약계열 논술 수능최저</b></td></tr>
+      <tr><td class="c">94</td><td>논술 유형 및 수학 출제범위</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>자료 ② 지원전략 교재 (149쪽)</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="c">쪽</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="c">2</td><td>전체 목차</td></tr>
+      <tr><td class="c">4~5</td><td>고3 1년 일정표</td></tr>
+      <tr><td class="c">6</td><td><b>고교 유형 × 전형별 유·불리</b></td></tr>
+      <tr><td class="c">7~13</td><td>전형별 모집인원 비율 (자연계열은 11쪽)</td></tr>
+      <tr><td class="c">18 · 66</td><td>입시 문제 (퀴즈)</td></tr>
+      <tr><td class="c">20</td><td>자연계열 학과 정보</td></tr>
+      <tr><td class="c">30~41</td><td>대학별 권장 이수과목</td></tr>
+      <tr><td class="c">64</td><td>서울 9개 대학 자연계열 개설학과 비교</td></tr>
+      <tr><td class="c">67~77</td><td>대학별 전과·다중전공 제도</td></tr>
+      <tr><td class="c">94~95</td><td><b>학종에서 교과등급을 보는 관점</b></td></tr>
+      <tr><td class="c">100</td><td>학생부 비교과 반영 여부</td></tr>
+      <tr><td class="c">102~114</td><td>대학별 학종 평가요소와 비중</td></tr>
+      <tr><td class="c">116~117</td><td>논술 수능최저 (일반)</td></tr>
+      <tr><td class="c">119</td><td>고려대 논술 실질경쟁률</td></tr>
+      <tr><td class="c">133~137</td><td>의예·약학 모집인원 / 지역인재</td></tr>
+      <tr><td class="c">140 · 142</td><td>의약 논술 경쟁률 / 출제범위 변화</td></tr>
+      <tr><td class="c">146</td><td class="red"><b>의대 학종 입시결과</b></td></tr>
+      <tr><td class="c">148</td><td class="red"><b>의예 교과 수능최저 및 입시결과</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box box--red">
+    <span class="box__k">반드시 읽어 주세요 — 이 매뉴얼의 한계</span>
+    <p><b>1. 확정된 정보가 아닙니다.</b> 2028학년도 <b>모집요강</b>은 아직 발표되지 않았습니다.
+      현재 자료는 대학이 발표한 <b>전형계획</b> 기준이며, 확정 단계에서 달라질 수 있습니다.</p>
+    <p><b>2. 원자료에 손글씨와 추정치가 섞여 있습니다.</b>
+      "최초합격 컷(추정)" 같은 표현이 여러 곳에 있습니다.
+      입시결과 수치는 참고용이며, 특히 <b>내신 컷은 9등급제 기준</b>이라
+      5등급제인 아이 학년에는 그대로 적용되지 않습니다.</p>
+    <p style="margin-bottom:0"><b>3. 최종 확인은 공식 자료로.</b>
+      지망 대학 입학처 홈페이지, 대입정보포털 어디가(adiga.kr),
+      그리고 학교 진학부 상담이 언제나 우선합니다.
+      이 매뉴얼은 그 자료들을 읽을 수 있게 도와주는 안내서입니다.</p>
+  </div>
+
+  <div class="cover__rule"></div>
+  <p style="text-align:center; color:var(--ink-3); font-size:13.5px; margin:0">
+    끝까지 읽어 주셔서 고맙습니다.<br>
+    아이의 3년은 이 자료보다 훨씬 넓습니다. 숫자에 너무 눌리지 않으시기를 바랍니다.
+  </p>
+</section>
+
+  </div>
+</main>
+
+<nav class="nav noprint">
+  <button class="btn" id="prevBtn" aria-label="이전 장">‹ 이전</button>
+  <a class="btn nav__alt" href="eng.html" title="공학계열 판으로">공학판</a>
+  <div class="nav__pos" id="pos"></div>
+  <button class="btn" id="nextBtn" aria-label="다음 장">다음 ›</button>
+</nav>
+
+<div class="toc" id="toc" role="dialog" aria-label="목차">
+  <div class="toc__panel">
+    <div class="toc__top">
+      <input class="toc__search" id="tocSearch" type="search" placeholder="장 제목 검색" aria-label="장 제목 검색">
+      <button class="btn btn--icon" id="tocClose" aria-label="목차 닫기">✕</button>
+    </div>
+    <div class="toc__list" id="tocList"></div>
+  </div>
+</div>
+
+<div class="tts noprint" id="ttsPanel" role="dialog" aria-label="음성 설정">
+  <div class="tts__t">음성으로 듣기</div>
+  <div class="tts__now" id="ttsNow">대기 중</div>
+  <div class="tts__row">
+    <label for="ttsVoice">목소리</label>
+    <select id="ttsVoice"></select>
+  </div>
+  <div class="tts__row">
+    <label for="ttsRate">속도</label>
+    <input type="range" id="ttsRate" min="0.6" max="1.6" step="0.05" value="1">
+    <span id="ttsRateV" style="font-size:12px;width:30px;text-align:right">1.0</span>
+  </div>
+  <div class="tts__row" style="margin-top:12px; gap:6px">
+    <button class="btn" id="ttsPlay" style="flex:1">▶ 읽기</button>
+    <button class="btn" id="ttsStop" style="flex:1">■ 정지</button>
+  </div>
+  <div class="tts__row" style="margin-bottom:0">
+    <label style="width:auto; display:flex; align-items:center; gap:6px; cursor:pointer">
+      <input type="checkbox" id="ttsAuto"> <span style="font-size:12.5px">다 읽으면 다음 장으로</span>
+    </label>
+  </div>
+  <p class="tts__note">표는 읽지 않고 본문과 설명만 읽습니다.
+    목소리가 없으면 기기의 한국어 음성이 설치되어 있는지 확인해 주세요.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var N = slides.length;
+var cur = 0;
+
+(function markGroups(){
+  var last = null;
+  slides.forEach(function(s, i){
+    var g = s.dataset.grp || '';
+    if (i > 0 && g !== last) s.classList.add('grp-start');
+    last = g;
+  });
+})();
+
+var deck    = document.getElementById('deck');
+var pfill   = document.getElementById('pfill');
+var pos     = document.getElementById('pos');
+var prevBtn = document.getElementById('prevBtn');
+var nextBtn = document.getElementById('nextBtn');
+var printBtn= document.getElementById('printBtn');
+var tocEl   = document.getElementById('toc');
+var tocBtn  = document.getElementById('tocBtn');
+var tocClose= document.getElementById('tocClose');
+var tocList = document.getElementById('tocList');
+var tocSearch=document.getElementById('tocSearch');
+
+/* ── 장 이동 ──────────────────────────── */
+function show(i, back){
+  i = Math.max(0, Math.min(N - 1, i));
+  stopSpeech();
+  slides.forEach(function(s){ s.classList.remove('is-live','back'); });
+  var s = slides[i];
+  if (back) s.classList.add('back');
+  s.classList.add('is-live');
+  cur = i;
+  render();
+  window.scrollTo({top:0, behavior:'auto'});
+  if (history.replaceState) history.replaceState(null, '', '#s' + (i + 1));
+}
+function render(){
+  var s = slides[cur];
+  pfill.style.width = ((cur + 1) / N * 100) + '%';
+  pos.innerHTML = '<b>' + (cur + 1) + '</b> / ' + N +
+                  ' &nbsp;·&nbsp; <i>' + (s.dataset.title || '') + '</i>';
+  prevBtn.disabled = (cur === 0);
+  nextBtn.disabled = (cur === N - 1);
+  prevBtn.style.opacity = cur === 0 ? .4 : 1;
+  nextBtn.style.opacity = cur === N - 1 ? .4 : 1;
+  Array.prototype.forEach.call(tocList.querySelectorAll('.toc__i'), function(b){
+    b.classList.toggle('is-cur', +b.dataset.i === cur);
+  });
+}
+function next(){ if (cur < N - 1) show(cur + 1); }
+function prev(){ if (cur > 0) show(cur - 1, true); }
+
+prevBtn.addEventListener('click', prev);
+nextBtn.addEventListener('click', next);
+printBtn.addEventListener('click', function(){ stopSpeech(); window.print(); });
+
+/* ── 목차 ─────────────────────────────── */
+(function buildToc(){
+  var lastGrp = null, html = '';
+  slides.forEach(function(s, i){
+    var g = s.dataset.grp || '';
+    if (g !== lastGrp){ html += '<div class="toc__grp">' + g + '</div>'; lastGrp = g; }
+    html += '<button class="toc__i" data-i="' + i + '"><b>' + (i + 1) + '</b><span>' +
+            (s.dataset.title || '') + '</span></button>';
+  });
+  tocList.innerHTML = html;
+  tocList.addEventListener('click', function(e){
+    var b = e.target.closest('.toc__i');
+    if (!b) return;
+    show(+b.dataset.i);
+    closeToc();
+  });
+})();
+function openToc(){ tocEl.classList.add('is-open'); tocSearch.value=''; filterToc(''); tocSearch.focus(); }
+function closeToc(){ tocEl.classList.remove('is-open'); }
+tocBtn.addEventListener('click', openToc);
+tocClose.addEventListener('click', closeToc);
+tocEl.addEventListener('click', function(e){ if (e.target === tocEl) closeToc(); });
+function filterToc(q){
+  q = q.trim().toLowerCase();
+  Array.prototype.forEach.call(tocList.children, function(el){
+    if (el.classList.contains('toc__grp')){
+      el.style.display = q ? 'none' : '';
+    } else {
+      el.style.display = (!q || el.textContent.toLowerCase().indexOf(q) > -1) ? '' : 'none';
+    }
+  });
+}
+tocSearch.addEventListener('input', function(){ filterToc(this.value); });
+
+/* ── 키보드 ───────────────────────────── */
+document.addEventListener('keydown', function(e){
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) {
+    if (e.key === 'Escape') { closeToc(); e.target.blur(); }
+    return;
+  }
+  switch (e.key){
+    case 'ArrowRight': case 'PageDown': next(); break;
+    case 'ArrowLeft':  case 'PageUp':   prev(); break;
+    case 'Home': show(0); break;
+    case 'End':  show(N - 1); break;
+    case 'Escape': closeToc(); closeTts(); break;
+    case 't': case 'T': case 'ㅅ': tocEl.classList.contains('is-open') ? closeToc() : openToc(); break;
+    case 's': case 'S': case 'ㄴ': toggleSpeech(); break;
+    case 'p': case 'P': case 'ㅔ': stopSpeech(); window.print(); break;
+  }
+});
+
+/* ── 스와이프 ─────────────────────────── */
+var tx = 0, ty = 0, tt = 0;
+deck.addEventListener('touchstart', function(e){
+  var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now();
+}, {passive:true});
+deck.addEventListener('touchend', function(e){
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if (Date.now() - tt < 700 && Math.abs(dx) > 62 && Math.abs(dx) > Math.abs(dy) * 1.7){
+    dx < 0 ? next() : prev();
+  }
+}, {passive:true});
+
+/* ══════════ 음성으로 듣기 ══════════ */
+var synth = window.speechSynthesis;
+var ttsBtn   = document.getElementById('ttsBtn');
+var ttsDot   = document.getElementById('ttsDot');
+var ttsPanel = document.getElementById('ttsPanel');
+var ttsVoice = document.getElementById('ttsVoice');
+var ttsRate  = document.getElementById('ttsRate');
+var ttsRateV = document.getElementById('ttsRateV');
+var ttsPlay  = document.getElementById('ttsPlay');
+var ttsStop  = document.getElementById('ttsStop');
+var ttsAuto  = document.getElementById('ttsAuto');
+var ttsNow   = document.getElementById('ttsNow');
+
+var voices = [], queue = [], qi = 0, isSpeaking = false, keepAlive = null;
+
+if (!synth){
+  ttsBtn.disabled = true;
+  ttsBtn.title = '이 브라우저는 음성 읽기를 지원하지 않습니다';
+  ttsBtn.style.opacity = .45;
+}
+
+function loadVoices(){
+  if (!synth) return;
+  var all = synth.getVoices() || [];
+  var ko = all.filter(function(v){ return /^ko/i.test(v.lang); });
+  voices = ko.length ? ko : all;
+  ttsVoice.innerHTML = voices.length
+    ? voices.map(function(v, i){
+        return '<option value="' + i + '">' + v.name + ' (' + v.lang + ')</option>';
+      }).join('')
+    : '<option>사용 가능한 음성 없음</option>';
+  var saved = localStorage.getItem('m28.voice');
+  if (saved !== null && voices[+saved]) ttsVoice.value = saved;
+}
+if (synth){
+  loadVoices();
+  synth.addEventListener ? synth.addEventListener('voiceschanged', loadVoices)
+                         : (synth.onvoiceschanged = loadVoices);
+  setTimeout(loadVoices, 350);
+  setTimeout(loadVoices, 1200);
+}
+ttsVoice.addEventListener('change', function(){
+  localStorage.setItem('m28.voice', this.value);
+  if (isSpeaking){ var i = cur; stopSpeech(); speakSlide(); }
+});
+ttsRate.addEventListener('input', function(){
+  ttsRateV.textContent = (+this.value).toFixed(2).replace(/0$/,'');
+  localStorage.setItem('m28.rate', this.value);
+});
+(function(){
+  var r = localStorage.getItem('m28.rate');
+  if (r){ ttsRate.value = r; }
+  ttsRateV.textContent = (+ttsRate.value).toFixed(2).replace(/0$/,'');
+  if (localStorage.getItem('m28.auto') === '1') ttsAuto.checked = true;
+})();
+ttsAuto.addEventListener('change', function(){
+  localStorage.setItem('m28.auto', this.checked ? '1' : '0');
+});
+
+/* 읽을 내용 뽑기 — 표는 건너뜀 */
+var SAY = 'h1.t, h2.t, h3, p, li, .fig, .cover__t, .cover__s, .cover__meta, .box__k';
+function collect(slide){
+  var out = [];
+  Array.prototype.forEach.call(slide.querySelectorAll(SAY), function(el){
+    if (el.closest('table') || el.closest('.tw')) return;   // 표는 읽지 않음
+    if (el.classList.contains('cover__k')) return;
+    var txt;
+    if (el.classList.contains('fig')){
+      var n = el.querySelector('.fig__n'), l = el.querySelector('.fig__l');
+      txt = (l ? l.innerText.replace(/\n+/g, ', ') + ' ' : '') + (n ? n.innerText : '');
+    } else {
+      txt = el.innerText;
+    }
+    txt = (txt || '').replace(/\s+/g, ' ').trim();
+    if (txt.length < 2) return;
+    out.push({el: el, text: txt});
+  });
+  return out;
+}
+
+/* 긴 문장은 잘라서 큐에 넣음 (크롬 장문 중단 방지) */
+function chunk(text, limit){
+  limit = limit || 170;
+  if (text.length <= limit) return [text];
+  var marks = text
+      .replace(/([.!?。…])\s+/g, '$1\u0001')
+      .replace(/(다\.)/g, '$1\u0001')
+      .replace(/(요\.)/g, '$1\u0001');
+  var parts = marks.split('\u0001');
+  var out = [], buf = '';
+  parts.forEach(function(p){
+    p = p.trim(); if (!p) return;
+    if ((buf + ' ' + p).trim().length > limit){
+      if (buf) out.push(buf.trim());
+      while (p.length > limit){
+        var cut = p.lastIndexOf(' ', limit);
+        if (cut < limit * 0.5) cut = limit;
+        out.push(p.slice(0, cut).trim());
+        p = p.slice(cut);
+      }
+      buf = p;
+    } else {
+      buf = (buf ? buf + ' ' : '') + p;
+    }
+  });
+  if (buf.trim()) out.push(buf.trim());
+  return out.filter(Boolean);
+}
+
+function buildQueue(slide){
+  var q = [];
+  collect(slide).forEach(function(item){
+    chunk(item.text).forEach(function(c, k){
+      q.push({el: item.el, text: c, first: k === 0});
+    });
+  });
+  return q;
+}
+
+function speakSlide(){
+  if (!synth) return;
+  synth.cancel();
+  queue = buildQueue(slides[cur]);
+  qi = 0;
+  if (!queue.length){ setStatus('읽을 내용이 없습니다'); return; }
+  isSpeaking = true;
+  ttsBtn.classList.add('is-on');
+  ttsBtn.setAttribute('aria-pressed', 'true');
+  ttsDot.hidden = false;
+  ttsPlay.textContent = '❚❚ 일시정지';
+  startKeepAlive();
+  speakNext();
+}
+
+function speakNext(){
+  clearMark();
+  if (qi >= queue.length){
+    finish();
+    if (ttsAuto.checked && cur < N - 1){
+      setTimeout(function(){ next(); setTimeout(speakSlide, 260); }, 380);
+    }
+    return;
+  }
+  var item = queue[qi];
+  var u = new SpeechSynthesisUtterance(item.text);
+  var v = voices[+ttsVoice.value];
+  if (v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'ko-KR'; }
+  u.rate = +ttsRate.value;
+  u.pitch = 1;
+  u.onstart = function(){
+    mark(item.el);
+    setStatus((qi + 1) + ' / ' + queue.length + ' 읽는 중');
+  };
+  u.onend = function(){ qi++; speakNext(); };
+  u.onerror = function(){ qi++; speakNext(); };
+  synth.speak(u);
+}
+
+var marked = null;
+function mark(el){
+  clearMark();
+  if (!el) return;
+  marked = el;
+  el.classList.add('speaking');
+  var r = el.getBoundingClientRect();
+  if (r.top < 70 || r.bottom > window.innerHeight - 80){
+    el.scrollIntoView({block:'center', behavior:'smooth'});
+  }
+}
+function clearMark(){ if (marked){ marked.classList.remove('speaking'); marked = null; } }
+
+function finish(){
+  isSpeaking = false;
+  clearMark();
+  stopKeepAlive();
+  ttsBtn.classList.remove('is-on');
+  ttsBtn.setAttribute('aria-pressed', 'false');
+  ttsDot.hidden = true;
+  ttsPlay.textContent = '▶ 읽기';
+  setStatus('대기 중');
+}
+function stopSpeech(){
+  if (synth) synth.cancel();
+  queue = []; qi = 0;
+  finish();
+}
+function toggleSpeech(){
+  if (!synth) return;
+  if (isSpeaking){
+    if (synth.paused){ synth.resume(); ttsPlay.textContent = '❚❚ 일시정지'; setStatus('읽는 중'); }
+    else { synth.pause(); ttsPlay.textContent = '▶ 이어 읽기'; setStatus('일시정지'); }
+  } else {
+    ttsPanel.classList.add('is-open');
+    speakSlide();
+  }
+}
+function setStatus(t){ ttsNow.textContent = t; }
+function closeTts(){ ttsPanel.classList.remove('is-open'); }
+
+/* 크롬이 장시간 재생 중 멈추는 것을 방지 */
+function startKeepAlive(){
+  stopKeepAlive();
+  keepAlive = setInterval(function(){
+    if (!isSpeaking){ stopKeepAlive(); return; }
+    if (synth.speaking && !synth.paused){ synth.pause(); synth.resume(); }
+  }, 9000);
+}
+function stopKeepAlive(){ if (keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+ttsBtn.addEventListener('click', function(){
+  if (!ttsPanel.classList.contains('is-open') && !isSpeaking){
+    ttsPanel.classList.add('is-open');
+    speakSlide();
+  } else {
+    toggleSpeech();
+  }
+});
+ttsPlay.addEventListener('click', function(){
+  if (isSpeaking) toggleSpeech(); else speakSlide();
+});
+ttsStop.addEventListener('click', function(){ stopSpeech(); closeTts(); });
+window.addEventListener('beforeunload', function(){ if (synth) synth.cancel(); });
+window.addEventListener('beforeprint', stopSpeech);
+
+/* ── 시작 ─────────────────────────────── */
+var h = (location.hash || '').match(/^#s(\d+)$/);
+show(h ? Math.min(N, Math.max(1, +h[1])) - 1 : 0);
+
+})();
+</script>
+</body>
+</html>

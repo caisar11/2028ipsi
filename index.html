@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2028학년도 대입 학부모 매뉴얼</title>
+<meta name="description" content="시대인재 2028학년도 수시·정시 자료를 입시 초보 학부모가 읽을 수 있게 풀어쓴 해설서. 의약계열 판과 공학계열 판.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{
+  --ink:#101828; --ink-2:#3d4a5c; --ink-3:#6b7787;
+  --paper:#fff; --panel:#f4f6f8; --panel-2:#eaeef3;
+  --rule:#d7dde4; --rule-2:#b9c3cf;
+  --jumeok:#c8102e; --jumeok-bg:#fdf0f2;
+  --cheong:#17457b; --cheong-bg:#eef3f9;
+  --hyeong:#ffe45c;
+  --r:2px;
+  --serif:'Gowun Batang','Nanum Myeongjo',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,
+         'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--sans); color:var(--ink);
+  background:var(--panel-2);
+  background-image:
+    linear-gradient(to right, rgba(23,69,123,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23,69,123,.045) 1px, transparent 1px);
+  background-size:22px 22px;
+  font-size:16px; line-height:1.72; letter-spacing:-.011em;
+  word-break:keep-all; overflow-wrap:break-word;
+}
+.wrap{max-width:56rem; margin:0 auto; padding:40px 16px 64px}
+
+/* ── 표지 ─────────────────────────────── */
+.sheet{
+  background:var(--paper); border:1px solid var(--rule); border-radius:var(--r);
+  box-shadow:0 1px 0 rgba(16,24,40,.04), 0 14px 34px -22px rgba(16,24,40,.4);
+  padding:44px 40px 40px; margin-bottom:22px;
+}
+.kicker{
+  font-size:11.5px; font-weight:700; letter-spacing:.3em;
+  color:var(--jumeok); text-align:center; margin:0 0 20px;
+}
+h1{
+  font-family:var(--serif); font-weight:700; text-align:center;
+  font-size:clamp(30px,6vw,50px); line-height:1.22; letter-spacing:-.035em;
+  margin:0 0 16px;
+}
+.sub{
+  text-align:center; font-size:16.5px; color:var(--ink-2);
+  max-width:34rem; margin:0 auto 28px;
+}
+.rule{height:1px; background:var(--rule); margin:26px 0 20px}
+.src{text-align:center; font-size:13px; color:var(--ink-3); line-height:1.85; margin:0}
+.src b{color:var(--ink)}
+
+/* ── 선택 카드 ────────────────────────── */
+.ask{
+  font-family:var(--serif); font-weight:700; text-align:center;
+  font-size:clamp(19px,3vw,24px); letter-spacing:-.03em;
+  margin:0 0 4px;
+}
+.ask-sub{text-align:center; font-size:14px; color:var(--ink-3); margin:0 0 22px}
+
+.pick{display:flex; flex-wrap:wrap; gap:18px; margin-bottom:26px}
+.card{
+  flex:1 1 320px; min-width:0;
+  display:flex; flex-direction:column;
+  background:var(--paper); border:1px solid var(--rule); border-radius:var(--r);
+  box-shadow:0 1px 0 rgba(16,24,40,.04), 0 14px 34px -22px rgba(16,24,40,.4);
+  padding:26px 26px 22px; text-decoration:none; color:inherit;
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.card:hover,.card:focus-visible{
+  transform:translateY(-3px); border-color:var(--rule-2);
+  box-shadow:0 1px 0 rgba(16,24,40,.04), 0 22px 42px -20px rgba(16,24,40,.5);
+}
+.card:focus-visible{outline:2px solid var(--cheong); outline-offset:3px}
+.card__top{display:flex; align-items:flex-start; gap:12px; margin-bottom:14px}
+.card__k{
+  flex:1; font-size:11.5px; font-weight:700; letter-spacing:.13em;
+  color:var(--cheong); text-transform:uppercase; padding-top:5px;
+}
+.card__stamp{
+  flex:none; font-size:10.5px; font-weight:700; line-height:1.3; text-align:center;
+  color:var(--jumeok); border:1.5px solid var(--jumeok); border-radius:2px;
+  padding:4px 8px; transform:rotate(-2.2deg); background:#fff;
+  box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(200,16,46,.35);
+}
+.card__stamp em{display:block; font-style:normal; font-size:9px;
+  letter-spacing:.16em; color:rgba(200,16,46,.65)}
+.card__t{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(23px,3.4vw,29px); line-height:1.3; letter-spacing:-.03em;
+  margin:0 0 6px; padding-bottom:12px; border-bottom:2px solid var(--ink);
+}
+.card__for{font-size:13.5px; color:var(--ink-3); margin:0 0 14px}
+.card__h{
+  font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--jumeok);
+  margin:0 0 8px;
+}
+.card__list{list-style:none; margin:0 0 18px; padding:0; flex:1}
+.card__list li{
+  position:relative; padding-left:20px; font-size:14.5px;
+  color:var(--ink-2); line-height:1.6; margin-bottom:6px;
+}
+.card__list li::before{content:"→"; position:absolute; left:0; color:var(--jumeok); font-weight:700}
+.card__go{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  height:44px; border-radius:var(--r); font-size:15px; font-weight:700;
+  background:var(--ink); color:#fff; letter-spacing:-.02em;
+}
+.card:hover .card__go{background:var(--jumeok)}
+
+/* ── 공통 뼈대 안내 ───────────────────── */
+.spine{
+  background:var(--paper); border:1px solid var(--rule); border-radius:var(--r);
+  padding:26px 30px 24px; margin-bottom:22px;
+}
+.spine h2{
+  font-family:var(--serif); font-weight:700; font-size:21px; letter-spacing:-.03em;
+  margin:0 0 4px;
+}
+.spine p{margin:0 0 18px; font-size:14.5px; color:var(--ink-2)}
+.chain{display:flex; flex-wrap:wrap; gap:1px; background:var(--rule);
+       border:1px solid var(--rule); margin-bottom:14px}
+.ch{background:#fff; padding:11px 13px; flex:1 1 calc(20% - 1px); min-width:0}
+.ch--diff{background:var(--jumeok-bg)}
+.ch__n{font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--ink-3)}
+.ch--diff .ch__n{color:var(--jumeok)}
+.ch__t{font-size:13px; font-weight:700; letter-spacing:-.02em; margin-top:2px; line-height:1.35}
+.legend{font-size:12.5px; color:var(--ink-3); margin:0}
+.legend b{color:var(--jumeok)}
+
+/* ── 사용법 ───────────────────────────── */
+.how{
+  background:var(--cheong-bg); border:1px solid var(--rule);
+  border-left:4px solid var(--cheong); border-radius:var(--r);
+  padding:22px 26px; margin-bottom:22px;
+}
+.how h2{font-size:12px; font-weight:700; letter-spacing:.12em; color:var(--cheong); margin:0 0 12px}
+.how dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:7px 16px; font-size:14.5px}
+.how dt{font-weight:700; white-space:nowrap}
+.how dd{margin:0; color:var(--ink-2)}
+
+.warn{
+  background:var(--jumeok-bg); border:1px solid var(--rule);
+  border-left:4px solid var(--jumeok); border-radius:var(--r);
+  padding:22px 26px; font-size:14.5px; color:var(--ink-2);
+}
+.warn h2{font-size:12px; font-weight:700; letter-spacing:.12em; color:var(--jumeok); margin:0 0 10px}
+.warn p{margin:0 0 9px}
+.warn p:last-child{margin:0}
+.warn b{color:var(--ink)}
+.hl{background-image:linear-gradient(rgba(255,228,92,0) 58%, var(--hyeong) 58%);
+    background-repeat:no-repeat; font-weight:700; padding:0 1px}
+
+.foot{text-align:center; font-size:12.5px; color:var(--ink-3); margin:28px 0 0; line-height:1.8}
+
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .wrap{padding:24px 12px 48px}
+  .sheet{padding:32px 22px 28px}
+  .pick{gap:14px}
+  .card{flex:1 1 100%}
+  .card{padding:22px 20px 20px}
+  .spine,.how,.warn{padding:20px 20px}
+  .how dl{grid-template-columns:1fr; gap:2px 0}
+  .how dt{margin-top:8px}
+  .ch{flex:1 1 calc(50% - 1px)}
+}
+@media print{
+  @page{size:A4; margin:16mm 14mm}
+  body{background:#fff !important; background-image:none !important; font-size:10.5pt}
+  .sheet,.card,.spine,.how,.warn{box-shadow:none; break-inside:avoid}
+  .card__go{display:none}
+  .card__stamp,.ch--diff,.how,.warn,.card__go{
+    -webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="sheet">
+    <p class="kicker">외대부고 2학년 · 자연계열</p>
+    <h1>2028학년도 대입<br>학부모 매뉴얼</h1>
+    <p class="sub">시대인재 설명회 자료 두 권(244쪽)을 입시를 처음 접하는 학부모가
+      읽을 수 있게 풀어 쓴 해설서입니다.</p>
+    <div class="rule"></div>
+    <p class="src">
+      원자료 ① <b>2028학년도 주요대학 수시·정시모집 주요사항 분석(자연계열)</b> · 95쪽<br>
+      원자료 ② <b>2028학년도 대비 예비고2 수시·정시 지원전략(입시기본＋고급편)</b> · 149쪽
+    </p>
+  </div>
+
+  <h2 class="ask">아이가 어느 쪽을 보고 있나요?</h2>
+  <p class="ask-sub">두 판은 뼈대가 같고, 뒷부분 세 장이 계열에 맞게 다릅니다.</p>
+
+  <div class="pick">
+    <a class="card" href="med.html">
+      <div class="card__top">
+        <div class="card__k">EDITION 1</div>
+        <div class="card__stamp">의약<em>medical</em></div>
+      </div>
+      <h3 class="card__t">의약계열</h3>
+      <p class="card__for">의예 · 치의예 · 한의예 · 약학 · 수의예</p>
+      <p class="card__h">8장에서 다루는 것</p>
+      <ul class="card__list">
+        <li>의대 정원 3,627명의 구조와 수도권 학생 몫</li>
+        <li>학종 내신 컷 — 전형에 따라 0.6등급 이상 차이</li>
+        <li>교과전형 수능최저 지도</li>
+        <li>의약 논술 109명과 수능최저</li>
+        <li>치·한·약·수 개괄</li>
+        <li>지역인재 — 닫혀 있는 문</li>
+      </ul>
+      <span class="card__go">의약계열 판 열기 →</span>
+    </a>
+
+    <a class="card" href="eng.html">
+      <div class="card__top">
+        <div class="card__k">EDITION 2</div>
+        <div class="card__stamp">공학<em>engineering</em></div>
+      </div>
+      <h3 class="card__t">공학계열</h3>
+      <p class="card__for">전기전자 · 기계 · 컴퓨터 · 반도체 · 화공 · 신소재 등</p>
+      <p class="card__h">8장에서 다루는 것</p>
+      <ul class="card__list">
+        <li>공대 학과 지도 — 계약학과·정보대학·전통 공학</li>
+        <li>학과별 입결 서열(추정)과 그 읽는 법</li>
+        <li>2028 학과별 정시 모집인원</li>
+        <li>서울대 공대 면접 — 기하·미적분Ⅱ가 나옵니다</li>
+        <li>수시 6장을 어떻게 채울까</li>
+        <li>전과·다중전공·무전공</li>
+      </ul>
+      <span class="card__go">공학계열 판 열기 →</span>
+    </a>
+  </div>
+
+  <div class="spine">
+    <h2>두 판의 관계</h2>
+    <p>서장부터 6장까지는 계열과 무관한 내용이라 두 판이 <b>같습니다.</b>
+      7장부터가 갈립니다. 아이가 아직 고민 중이면 한쪽을 먼저 읽고
+      뒷부분만 다른 판에서 이어 보셔도 됩니다.</p>
+    <div class="chain">
+      <div class="ch"><div class="ch__n">서장</div><div class="ch__t">읽기 전에<br>5분 요약</div></div>
+      <div class="ch"><div class="ch__n">1장</div><div class="ch__t">판이 바뀌었다<br>수능 개편</div></div>
+      <div class="ch"><div class="ch__n">2장</div><div class="ch__t">용어</div></div>
+      <div class="ch"><div class="ch__n">3장</div><div class="ch__t">큰 그림</div></div>
+      <div class="ch"><div class="ch__n">4장</div><div class="ch__t">학생부종합</div></div>
+      <div class="ch"><div class="ch__n">5장</div><div class="ch__t">논술</div></div>
+      <div class="ch"><div class="ch__n">6장</div><div class="ch__t">교과와 정시</div></div>
+      <div class="ch ch--diff"><div class="ch__n">7장</div><div class="ch__t">과목 선택</div></div>
+      <div class="ch ch--diff"><div class="ch__n">8장</div><div class="ch__t">계열 심화</div></div>
+      <div class="ch ch--diff"><div class="ch__n">9장</div><div class="ch__t">실행</div></div>
+    </div>
+    <p class="legend">흰 칸은 두 판이 같은 장, <b>분홍 칸</b>은 계열에 따라 내용이 다른 장입니다.
+      각 판은 34개 장으로 되어 있습니다.</p>
+  </div>
+
+  <div class="how">
+    <h2>보는 방법</h2>
+    <dl>
+      <dt>넘기기</dt><dd>화면 아래 버튼, 좌우 화살표 키, 휴대폰에서는 좌우로 밀기</dd>
+      <dt>목차</dt><dd>왼쪽 위 ☰ 버튼 또는 T 키. 장 제목 검색이 됩니다</dd>
+      <dt>듣기</dt><dd>오른쪽 위 <b>듣기</b> 버튼 또는 S 키.
+        목소리와 속도를 고를 수 있고, 이어서 전체를 들을 수도 있습니다</dd>
+      <dt>인쇄</dt><dd>오른쪽 위 <b>인쇄</b> 버튼 또는 P 키.
+        인쇄 설정에서 <b>배경 그래픽</b>을 켜야 표 색이 나옵니다</dd>
+      <dt>판 바꾸기</dt><dd>매뉴얼 안에서 위쪽 ⌂ 버튼을 누르면 이 화면으로 돌아옵니다</dd>
+    </dl>
+  </div>
+
+  <div class="warn">
+    <h2>읽기 전에 꼭</h2>
+    <p>이 문서는 <b>원자료를 이해하기 위한 안내서</b>이지 공식 입시 정보가 아닙니다.</p>
+    <p><b>2028학년도 모집요강은 아직 발표되지 않았습니다.</b>
+      지금 내용은 대학이 발표한 전형계획 기준이며 확정 단계에서 달라질 수 있습니다.</p>
+    <p>원자료에는 손글씨 메모와 추정치가 섞여 있습니다.
+      특히 <b>내신 컷 수치는 9등급제 기준</b>이라
+      5등급제가 적용되는 현 고2에게는 그대로 적용되지 않습니다.
+      <span class="hl">전형 간 상대적 차이를 읽는 용도로만 보세요.</span></p>
+    <p>최종 확인은 언제나 <b>지망 대학 입학처 홈페이지</b>,
+      <b>대입정보포털 어디가(adiga.kr)</b>, <b>학교 진학부 상담</b>이 우선입니다.</p>
+  </div>
+
+  <p class="foot">각 장 오른쪽 위의 빨간 도장은 그 내용이 원자료 몇 쪽에서 나왔는지를 가리킵니다.<br>
+    더 보고 싶은 항목은 해당 쪽을 직접 펴 보세요.</p>
+
+</div>
+</body>
+</html>
